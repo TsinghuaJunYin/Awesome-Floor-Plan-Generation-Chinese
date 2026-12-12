@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI建筑平面生成：方法演化、评价与研究问题</title><style>body{max-width:1080px;margin:32px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif;color:#202124}a{color:#0969da}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:8px;text-align:left}h2{border-bottom:1px solid #d8dee4;padding-bottom:8px}li{margin:8px 0}</style></head><body><nav><a href="../index.html">Awesome AI 建筑平面生成</a></nav><main><h1 id="ai建筑平面生成方法演化评价与研究问题">AI建筑平面生成：方法演化、评价与研究问题</h1>
+<p>平面生成的方法演化，体现为空间关系、几何表示与设计反馈的逐步结合。约束求解、图生成、矢量扩散和语言交互分别改变可表达的条件与修改方式；评价围绕门墙连接、尺寸、空间使用与性能展开。<a href="papers.html">论文目录</a> · <a href="evidence.html">关键实验</a>。</p>
+<h2 id="1-可控生成需要与显式约束前序比较">1. 可控生成需要与显式约束前序比较</h2>
+<p><a href="https://doi.org/10.1068/b030037">1976年的矩形安排枚举</a>与<a href="https://doi.org/10.1068/b040081">1977年的尺寸优化讨论</a>已区分拓扑、尺寸与最优性。2006年的神经网络与退火、2012年的关系代数与约束满足，以及2018年的先例图编辑，分别推进布置搜索、空间关系求解和可定制生成。当代模型的增量应具体体现为更复杂的条件、几何范围、编辑保持率或计算成本。<a href="constraints-and-reuse.html">原始来源与方法对照</a></p>
+<p><strong>研究判断</strong>：加入语言模型后，应同时与显式求解和先例编辑比较。统一输入信息与总预算，先测是否得到可行方案，再测多样性和设计修改成本。</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2021.103822">层次ABM/cGAN前序2022</a>已经把拓扑与几何分阶段处理；现代方法仍须证明约束能穿过气泡图、热图和最终几何的转换。<a href="constraints-and-reuse.html">阶段验证设计</a></p>
+<p><a href="https://doi.org/10.1016/j.jobe.2024.110546">MCTS/PSO住宅搜索2024</a>提供离散位置与连续尺寸的混合对照；<a href="https://doi.org/10.1016/j.jobe.2023.106378">图推荐2023</a>可作为先例检索基线，检索后适应另计。<a href="constraints-and-reuse.html">比较协议</a></p>
+<p><a href="https://doi.org/10.1016/j.autcon.2006.12.008">2007年建筑/工程布局策略综述</a>已将设计目标、约束和过程联系起来；同年的<a href="https://doi.org/10.1016/j.autcon.2006.08.003">空间层级CAD</a>通过构件层级维护几何与空间信息。这条前序使今天的比较更具体：生成速度之外，还要考察修改是否保持已建立的空间关系，以及后续模型能否继续使用这些语义。</p>
+<h2 id="2-专业偏好与视觉相似度可以方向相反">2. 专业偏好与视觉相似度可以方向相反</h2>
+<p>FloorPlan-LLaMa类别条件实验中，加入RLHF后FID由15.92变为16.72，而功能评分由6.27提高至7.18。专业评价的提升不能由FID的改善代替；奖励模型评分也不能冒充独立建筑师盲评。<a href="evidence.html">ACL 2025，表2–5及评价说明</a></p>
+<p><strong>研究判断</strong>：采用几何检查、偏好模型与独立评价者三条证据，并考察三者分歧集中在哪些缺陷类型。</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2026.116144">JBE2026小住宅研究</a>进一步把空间评价与住户排序联系，但14,373个图纸样本不等于同规模的体验调查；群体与户型的独立性仍需保留。<a href="interaction-and-shape.html">具体比较设计</a></p>
+<h2 id="3-更好的功能代价仍可能伴随几何退步">3. 更好的功能代价仍可能伴随几何退步</h2>
+<p>What a Comfortable World将人体工学代价从0.502降至0.353m，同时完整覆盖率由79.83%降至74.19%。这些数字描述了真实的目标权衡，不能简写成“建筑质量全面提高”。<a href="evidence.html">Eurographics 2026 Short Papers，表1与测试条件</a></p>
+<p><strong>研究判断</strong>：在邻近代价之外，复核实际门连接、可行路径和面积覆盖。房间距离缩短是否改善真实流线，需要独立验证。</p>
+<h2 id="4-节能收益要分清数据代理与生成器">4. 节能收益要分清数据、代理与生成器</h2>
+<p>迭代遗传搜索、性能筛选数据训练和推理时反馈，是不同的计算分配方式。Residential-ECG的数据集对照改善、生成器对照改善与预测器R²是三类结果；GreenPlanner还展示了能耗与功能指标的权衡。<a href="performance-evidence.html">两条生成路线与具体实验</a></p>
+<p><strong>研究判断</strong>：固定工况与候选预算，用独立模拟复核随机方案和代理优化方案；同时计入离线数据成本与在线设计耗时。</p>
+<p><a href="https://doi.org/10.1016/j.apenergy.2014.06.068">Applied Energy2014</a>的生成后几何顺序优化与<a href="https://doi.org/10.1016/j.jobe.2026.117198">JBE2026房间智能体</a>把计算分配到不同阶段；需要在总预算下比较，并分开训练后生成与环境变化后的适应。<a href="performance-evidence.html">计算分配与独立验证</a></p>
+<p><a href="https://doi.org/10.1016/j.jobe.2025.114211">低资源GAN-stack2025</a>研究的是生成流水线资源效率，其训练能耗不能用来支持建筑运行节能。<a href="performance-evidence.html">两类能耗及预算口径</a></p>
+<h2 id="5-工具与交互需要按完整工作流评价">5. 工具与交互需要按完整工作流评价</h2>
+<p>FloorplanQA中，Python工具改善距离计算，却未同步改善全部路径与放置任务。CARD增加反馈阈值会增加迭代次数；2026年的邻接/Pix2Pix探索性研究又明确区分符号模块评分和最终图片的目视评价。<a href="evidence.html">工具与迭代实验</a> · <a href="interaction-and-shape.html">交互研究边界</a></p>
+<p><strong>研究判断</strong>：测量从需求到最终几何的条件保持、修复次数和总成本；提供经过验证的几何接口，并在用户研究中控制任务顺序和学习效应。</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2021.102539">急诊GAN前序2021</a>显示，扩展到非住宅程序后，图像质量不能替代功能流线；<a href="https://doi.org/10.1016/j.jobe.2025.115028">气候适应办公布局2026</a>则要求区分跨天气和跨建筑类型。<a href="interaction-and-shape.html">程序与流线</a> · <a href="performance-evidence.html">气候和原型</a></p>
+<h2 id="6-可用设计的证据需要穿过表示转换">6. 可用设计的证据需要穿过表示转换</h2>
+<p>房间图上的认证不覆盖全部尺寸与开口；矢量或三维导出也不自动解决尺度、热区、材料和工况。FloorSight的图到几何边界、CG-Floor的尺度处理，以及Image2Sim的模型转换，提供了三个不同环节的研究入口。<a href="development.html">表示与约束</a> · <a href="code-status.html">尺度代码依据</a> · <a href="performance-evidence.html">物理模型转换</a></p>
+<p><strong>研究判断</strong>：用同一需求贯穿“语言—拓扑—门墙—几何—模拟”，在每次转换后重新检查。把失败发生的位置与修复成本作为结果，才能判断下一步应该增强生成器、求解器还是转换流程。</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2024.110320">FloorDiffusion 2024</a>提醒图像条件保持与几何可用性需要分别测量。<a href="https://doi.org/10.1016/j.jobe.2026.117382">多形模块2026</a>则是对已有蓝图做模块划分，不能混入从需求生成新功能平面的能力比较。</p>
+<p>研究问题及其论文依据见<a href="evidence.html">关键实验</a>，实现与数据入口见<a href="software.html">资源目录</a>。</p>
+<h2 id="7-形状多样性依赖对朝向的定义">7. 形状多样性依赖对朝向的定义</h2>
+<p><a href="https://doi.org/10.1016/j.autcon.2017.03.017">2017年平面形状聚类</a>在同一批72个生成平面上比较四种描述量。其设计保留旋转和镜像差异，考虑的是建筑朝向与周边环境的关系。评价生成多样性时，也需要先说明北向是否固定、镜像是否视为新方案，再与房间连接及使用性能共同观察。</p>
+<p><strong>研究问题</strong>：将同一候选集分别按固定北向和可旋转对齐两种协议分组，比较外轮廓、房间拓扑和功能差异；再复算代表方案的朝向性能。这样可辨别更高的形状差异来自新空间组织，还是旋转与镜像复制。<a href="evidence.html">实验设计与原文条件</a>。</p>
+<h2 id="8-生成产物的评价还取决于解析器">8. 生成产物的评价还取决于解析器</h2>
+<p>同一平面经过扫描描绘变化后，目标定位可能退化；符号识别在真值与预测矢量上的表现也不同。因而图像生成器与解析器组成的流程，应保留原生几何/语义作为参照，分别统计生成错误和提取错误。新证据连接<a href="https://doi.org/10.1016/j.autcon.2026.107193">2026扫描诊断</a>、<a href="https://doi.org/10.1016/j.autcon.2025.106659">多模态符号识别</a>与<a href="https://doi.org/10.1016/j.aei.2025.103761">DAnO语义处理</a>。<a href="evidence.html">对照设计</a>给出风格、矢量来源与规则处理的分层实验。</p>
+<h2 id="9-综述的阅读分工">9. 综述的阅读分工</h2>
+<table>
+<thead>
+<tr>
+<th>阅读目的</th>
+<th>综述及覆盖重点</th>
+<th>对应原始研究路线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>理解布局设计的目标与过程</td>
+<td><a href="https://doi.org/10.1016/j.autcon.2006.12.008">建筑与工程布局策略，2007</a></td>
+<td>矩形安排、尺寸优化与约束求解</td>
+</tr>
+<tr>
+<td>连接布局和运行能耗</td>
+<td><a href="https://doi.org/10.1016/j.autcon.2020.103132">能耗优化衔接，2020</a></td>
+<td>2014动态模拟与几何优化，到2026性能生成和模型转换</td>
+</tr>
+<tr>
+<td>比较生成机制</td>
+<td><a href="https://doi.org/10.1016/j.autcon.2022.104385">方法与应用，2022</a></td>
+<td>自底向上、自顶向下与先例参考，及其混合</td>
+</tr>
+<tr>
+<td>定位AI方法分支</td>
+<td><a href="https://doi.org/10.1016/j.autcon.2023.105019">空间布局与AI，2023</a></td>
+<td>图像、图、性能与智能体；综述包含589篇期刊文章</td>
+</tr>
+<tr>
+<td>组织性能导向流程</td>
+<td><a href="https://doi.org/10.1038/s44406-025-00002-8">高性能平面，2025</a></td>
+<td>生成、性能评价与优化的接口</td>
+</tr>
+<tr>
+<td>选择数据和评价方法</td>
+<td><a href="https://doi.org/10.1016/j.autcon.2025.106174">建筑生成与评价，2025</a></td>
+<td>设计任务、输入输出和评价方式；追溯各任务的原始实验</td>
+</tr>
+<tr>
+<td>连接图纸解析与设计几何</td>
+<td><a href="https://doi.org/10.1016/j.autcon.2025.106378">平面分析，2025</a></td>
+<td>房间、符号、文字和语义几何提取</td>
+</tr>
+<tr>
+<td>理解AEC图纸的工程应用</td>
+<td><a href="https://doi.org/10.1016/j.autcon.2026.107296">AEC图纸分析，2026上线／2027卷期</a></td>
+<td>感知、结构化推理与工程验证</td>
+</tr>
+</tbody>
+</table>
+<p>综述适合定位问题和代表路线。2026年的具体能力、收益和失败模式，分别以本专题所列原论文的输入条件、实验和专业验证为依据。</p>
+<h2 id="隐私标签连续空间与投影约束">隐私标签、连续空间与投影约束</h2>
+<p><a href="https://doi.org/10.1080/13467581.2026.2686914">视觉隐私框架</a>从竞赛公共卫生间中重建174个平面，AHP与入口视域定义隐私分组，四个Pix2Pix模型分别学习性别及高低隐私条件。原文报告专家高低组评分差异；把组规模、原项目留出和增强顺序固定后，可进一步定位数据选择对生成的贡献。<a href="https://data.mendeley.com/datasets/3rsr9jj8wv/1">数据v1</a>发布于2025-08-18，与论文2026-07-11首次上线分别记录。</p>
+<p><a href="https://doi.org/10.1016/j.foar.2026.07.013">开放式连续表示</a>将功能过渡和重叠放入连续空间场，生成后转换为矢量。墙体碎片、整合和公共私密层级与图像相似度共同组织评价。对照离散标签时，可保持生成器与输入几何不变，再改变矢量化阈值，观察功能过渡、通行和面积分配。</p>
+<p><a href="https://ieeexplore.ieee.org/document/11582704/">C²Plan</a>在渐进去噪中加入推理期边界及面积投影，适合与仅末步修正作同预算比较。<a href="https://doi.org/10.1080/17452007.2026.2651208">GAN–GAT到BIM</a>则提供矢量、房间边界和Revit对象之间的转换链。分别保留各阶段约束得分与修改成本，可以把生成有效性连接到实际可编辑状态。</p>
+<h2 id="从需求求解到整屋拓扑与性能选择">从需求求解到整屋拓扑与性能选择</h2>
+<p><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130">七智能体与MIP</a>的30个情景覆盖65–137平方米和2–4个房间，摘要报告OC100%、RA1.000、Adj0.967与PC0.933。求解器处理已编码的布局条件，最小不可行子集为需求回溯提供对象。<a href="https://doi.org/10.1061/JCCEE5.CPENG-7723">气泡图与扩散流程</a>则由导演组织检索、专家规划、执行和反馈，Tell2Design实验与办公、多公寓案例分别承担比较和应用展示。比较时可以在相同预算下保存每一步的条件传递。</p>
+<p><a href="https://doi.org/10.1007/978-3-032-37335-9_3">HomeWorld</a>在arXiv v1中以Qwen3-4B-Instruct和LoRA预测K-D树及附件；500个生成平面的图有效率为87.7%，ProcTHOR参照为72.6%，相差15.1个百分点。有类型和无类型图多样性按1–10房间平均，分别为22.4与6.9。24人平面评价采用三方案排序、3/2/1计分；家具阶段的30人评价具有另一套任务。表示消融中，多边形方式的断连比例16.2%，K-D树12.3%，因此分区、开口和图连通可分别作为分析层。<a href="https://doi.org/10.1016/j.compind.2026.104527">分阶段扩散</a>以MSD衍生标注学习布局与开口，再通过规则检查和局部重生成接入IFC。</p>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117818">模块化多性能设计</a>从模块尺寸与邻接矩阵出发，在两、三、四卧室原型中联合布局、开窗和围护材料。按单组变量逐步开放设计自由度，可以追踪性能收益怎样来自平面组织及物理参数。<a href="https://doi.org/10.1108/ECAM-06-2026-1251">走廊型公寓优化</a>把容量分为1000、1400、1800平方米，先形成满足已编码条件的方案集，再按SWARA–CoCoSo选优；1400平方米的五候选使偏好变化能够在固定几何上比较。将可行域、性能域与偏好域分层保存，能让设计研究形成连续的实验对象。</p>
+<h2 id="图搜索改造自由度与评价信号">图搜索、改造自由度与评价信号</h2>
+<p><a href="https://doi.org/10.52842/conf.ecaade.2026.1.021">停滞触发GA–SA</a>在固定55空间、64邻接图上比较30次100代搜索。最终适应度均值0.751对0.472描述运行分布；最佳个体的面积合规96%对78%、邻接满足83%对62%描述另一统计对象。把图层约束、最优个体与实际平面实现分别保存，有助于比较局部修复怎样支持空间方案生成。</p>
+<p><a href="https://doi.org/10.1007/s44223-026-00114-w">体育馆评价</a>从200个案例筛出149个，增强后形成三类各434个样本，分别服务功能块、详细平面和拓扑分类。其124米×68米应用边界生成120个初步候选，再经规则、CNN和建筑师选择。这里的CNN分数度量与建成先例的图模式对应，第二阶段还检查任务特定功能、面积比例和颜色一致性。原项目身份、增强来源与候选选择记录可以共同组成外部评价协议。</p>
+<p><a href="https://doi.org/10.1093/jcde/qwag024">教育楼功能重排</a>固定25个房间的边界和6类功能数量，表3比较原方案、GA与PPO：年度总负荷分别为377976.22、376041.04、374577.67kWh，总人流距离分别为108824.50、93349.95、89868.00m。其最近卫生间奖励采用几何中心欧氏距离；运营总行程和真实门路径适合分别复核。<a href="https://www.researchgate.net/publication/404030040_Climate-Aware_Adaptive_Regeneration_of_Ageing_Housing_Stock_An_Agent-based_Framework_for_Residential_Layout_Design_and_Optimisation">住宅改造</a>在相邻两户合并案例中组织四组功能需求，第3组用50种群、30代得到23个Pareto方案，采光与冷热负荷随分区和保留结构共同变化。</p>
+<p><a href="https://doi.org/10.1016/j.autcon.2026.107037">TextPLAN</a>把语义转换、条件生成和矢量提取分层评价。正文采用SwissDwellings衍生数据80/10/10划分，512像素对应20米并固定北向；完整模型FID5.84、Acc0.87，后者将超过一半输入条件兑现作为单例成功阈值。语言转换的Tell2Design划分和1000组转换评价另计。将逐条件兑现、单例阈值成功与图像分布同时报告，可以把交互要求连接到具体的评价单位。</p>
+<h2 id="联合墙图确定性规则与价值映射">联合墙图、确定性规则与价值映射</h2>
+<p><a href="https://www.researchgate.net/publication/409416620_Single-Stage_Graph-Based_Floorplan_Generation">Graph Beta Diffusion</a>把坐标与连边放进单一去噪模型，<a href="https://link.springer.com/chapter/10.1007/978-981-95-0974-4_2">RoomAgent</a>以网格和墙类别连接语言条件与空间实例。共享墙段、网格边和房间多边形定义了三种不同的输出对象；房间连通、墙线相交和可编辑性可以针对这些对象分别测量。</p>
+<p><a href="https://web.ist.utl.pt/antonio.menezes.leitao/ADA/documents/publications_docs/2026_RegulatedCreativity.pdf">ComplyScan</a>沿层级参数图反馈元素级规则状态，<a href="https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/">VALGEN</a>在性能指标之后引入利益相关方权重。由此可以组织“生成候选—规则判定—性能矩阵—偏好排序—设计修订”的研究流程。每一步保留输入、输出和修改记录，能够追踪一个最终方案经历了哪些筛选。</p>
+<p><a href="https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits">形状语法基准</a>为这种流程提供受控数据：同一规则产生parti、墙门窗和家具图，直接映射与分阶段映射共用划分。研究设计可以先在固定语法内比较信息覆盖与级联误差，再以新语法、建筑类型和真实项目扩展泛化测试。</p></main></body></html>

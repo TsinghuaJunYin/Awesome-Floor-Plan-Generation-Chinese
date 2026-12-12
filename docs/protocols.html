@@ -1,0 +1,1865 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:1080px;margin:32px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif}a{color:#0969da}</style></head><body><main><h1 id="研究数据与评价协议">研究数据与评价协议</h1>
+<p><a href="../data/protocol-register.json">协议JSON</a> · <a href="../data/protocol-register.csv">协议CSV</a> · <a href="../data/comparison-designs.json">比较设计</a></p>
+<h2 id="exploration-of-early-stage-floor-plan-design-for-university-research-buildings-based-on-a-conditional-diffusion-model">Exploration of Early-Stage Floor Plan Design for University Research Buildings Based on a Conditional Diffusion Model</h2>
+<p><a href="https://www.mdpi.com/2075-5309/16/12/2348">Paper</a></p>
+<p>建筑边界掩码与功能面积比例 → 语义布局与分层DXF</p>
+<p>10个测试项目均未参与训练</p>
+<p>联合成功采用面积误差&lt;6%、边界一致&gt;90%、交通连通&gt;80%；专家评审每项目200选4。</p>
+<p><strong>预算。</strong> 500轮，批量4，RTX3090</p>
+<h2 id="floora-a-human-aligned-domain-specific-language-model-for-architectural-design">FLOORA: A Human-Aligned Domain-Specific Language Model for Architectural Design</h2>
+<p><a href="https://arxiv.org/abs/2609.36064">Paper</a></p>
+<p>领域语法表达的建筑体量 → 带语义标签的空间几何</p>
+<p>合成与OSM各2000测试提示；人工100输入=50+50</p>
+<p>人工100输入、10评价者，置信区间按输入聚类；pass@k与偏好分别报告。</p>
+<p><strong>预算。</strong> 后训练3随机种子、评价5随机种子；API对照单次推理</p>
+<h2 id="coplan-interactive-floorplan-co-design-with-structured-spatial-reasoning-and-adaptive-memory">CoPlan: Interactive Floorplan Co-Design with Structured Spatial Reasoning and Adaptive Memory</h2>
+<p><a href="https://arxiv.org/abs/2612.05197">Paper</a></p>
+<p>初始平面、当前需求与一次修改指令 → 完成修改并保留兼容条件的平面</p>
+<p>每数据集200单次更新；记忆比较20固定测试与180来源</p>
+<p>接受度=(新需求满足+兼容需求保持+2×几何)/4；功能使用单列。</p>
+<p><strong>预算。</strong> 相同修改与工作流接口；记忆检查点0/60/120/180</p>
+<h2 id="an-evaluation-guided-multiagent-framework-for-generating-floor-plans-that-comply-with-municipal-building-regulations">An evaluation guided multiagent framework for generating floor plans that comply with municipal building regulations</h2>
+<p><a href="https://link.springer.com/article/10.1007/s44163-026-02481-9">Paper</a></p>
+<p>住宅任务书与结构化规则 → SVG房间几何</p>
+<p>单层studio–3BHK；文本和图条件协议分开</p>
+<p>累计消融给出顺序条件下的增量；规则库已收录条款与生成内实际检查项分开。</p>
+<p><strong>预算。</strong> 骨干比较每调用8192token、3次修正；一般流程上限3–5次</p>
+<h2 id="ai-assisted-residential-layout-generation-a-comparative-study-of-planfinder-and-human-designed-apartment-plans-in-polish-multi-family-housing">AI-Assisted Residential Layout Generation: A Comparative Study of PlanFinder and Human-Designed Apartment Plans in Polish Multi-Family Housing</h2>
+<p><a href="https://www.mdpi.com/2075-5309/16/13/2502">Paper</a></p>
+<p>户型几何与固定结构开口 → 生成平面与逐项评分</p>
+<p>每单元选定生成候选与人工参考成对比较</p>
+<p>二值、加权和强制项评分分开；结果描述筛选后的候选。</p>
+<p><strong>预算。</strong> 每单元生成2–3个变体，保留筛选和修正工作量</p>
+<p><a href="benchmarks.html">数据与指标总览</a></p>
+<h2 id="c²plan-vector-floorplan-generation-via-conditional-constrained-diffusion-model">C²Plan: Vector Floorplan Generation via Conditional Constrained Diffusion Model</h2>
+<p><a href="https://ieeexplore.ieee.org/document/11582704/">Paper</a></p>
+<p>在RPLAN任务评价几何约束、空间兼容与生成质量；投影步骤、最终相交约束及推理预算分别记录。</p>
+<p><strong>比较设计。</strong> 固定去噪器和条件，比较逐步投影、仅末步投影及原始输出，分别测边界、面积、相交、兼容性和有效候选耗时。</p>
+<h2 id="a-hybrid-gangat-workflow-to-automate-floor-plan-generation-and-improve-early-stage-building-design-processes">A hybrid GAN–GAT workflow to automate floor plan generation and improve early-stage building design processes</h2>
+<p><a href="https://doi.org/10.1080/17452007.2026.2651208">Paper</a></p>
+<p>RPLAN原型以生成真实性和工作流展示组织评价；图关系、矢量几何与BIM对象各有对应的有效性。</p>
+<p><strong>比较设计。</strong> 固定输入关系图，逐层保存矢量、房间边界及Revit对象，比较转换前后的邻接、开口和局部修改保持，并记录修复成本。</p>
+<h2 id="gradient-based-representation-for-open-plan-residential-layout-generation-with-architectural-evaluation">Gradient-based representation for open-plan residential layout generation with architectural evaluation</h2>
+<p><a href="https://doi.org/10.1016/j.foar.2026.07.013">Paper</a></p>
+<p>正交与非正交几何分别比较墙体碎片、整合及公共私密层级；连续场到矢量的阈值和构件化过程属于评价条件。</p>
+<p><strong>比较设计。</strong> 在同一生成器、数据和几何下对照离散标签与连续场，并对矢量化阈值作敏感性分析，记录碎片、通行及层级关系。</p>
+<h2 id="a-visual-privacy-aware-plan-layout-generation-framework">A visual privacy-aware plan layout generation framework</h2>
+<p><a href="https://doi.org/10.1080/13467581.2026.2686914">Paper</a> · <a href="https://data.mendeley.com/datasets/3rsr9jj8wv/1">Data</a></p>
+<p>256×512输入为边界、墙和入口，输出为功能设施分区；300轮、batch1。数据组规模、增强及隐私标签来源共同定义比较。</p>
+<p><strong>比较设计。</strong> 按原项目先划分再增强，固定各组样本和训练预算，比较隐私分数与独立专家评分，并测试新入口和边界条件。</p>
+<h2 id="automatic-residential-floorplan-generation-combining-llm-multi-agent-pipeline-and-mixed-integer-programming">Automatic Residential Floorplan Generation Combining LLM Multi-Agent Pipeline and Mixed-Integer Programming</h2>
+<p><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130">Paper</a></p>
+<p>30个家庭情景覆盖2–4个房间、65–137平方米；摘要报告OC100%、RA1.000、Adj0.967和PC0.933，分别对应开放空间连通、房间可达、邻接和提示遵循。</p>
+<p><strong>研究设置。</strong> 家庭任务书、房间与面积条件 → 可行布局及回溯后的结构化需求</p>
+<p><strong>比较设计。</strong> 固定任务书、求解时限和语言模型预算，交叉比较需求结构化、MIP求解与冲突回溯，记录首次可行解、逐项条件满足与修改次数。</p>
+<h2 id="cascaded-generative-design-framework-for-modular-prefabricated-buildings-involving-multi-performance-response">Cascaded generative design framework for modular prefabricated buildings involving multi-performance response</h2>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117818">Paper</a></p>
+<p>三个原型分别为两、三、四卧室，评价采光、热舒适、空气龄与能耗；布局变量与围护变量共同参与最终性能变化。</p>
+<p><strong>研究设置。</strong> 标准尺寸、房间邻接矩阵与物理设计变量 → 模块化平面与多目标候选集</p>
+<p><strong>比较设计。</strong> 固定天气、运行与材料条件先比较布局，再逐项加入开窗和围护变量；在相同高精度模拟调用预算下比较代理加速与原始搜索，保存各目标的Pareto集。</p>
+<h2 id="homeworld-a-unified-floorplan-to-furnished-framework-for-generating-controllable-densely-interactive-whole-home-scenes">HomeWorld: A Unified Floorplan-to-Furnished Framework for Generating Controllable, Densely Interactive Whole-Home Scenes</h2>
+<p><a href="https://link.springer.com/chapter/10.1007/978-3-032-37335-9_3">Paper</a> · <a href="https://github.com/Kairos-HomeWorld/HomeWorld">Code</a> · <a href="https://kairos-homeworld.github.io/">Project</a> · <a href="https://huggingface.co/datasets/Kairos-HomeWorld/HomeWorld-Data">Data</a></p>
+<p>arXiv v1的平面实验随机生成500个方案，报告图连通有效率87.7%，并按1–10房间统计有类型与无类型图多样性；24人平面排序和30人家具评价各有任务。</p>
+<p><strong>研究设置。</strong> 边界、房间组合、位置邻接与门窗要求 → K-D树、门窗附件及派生几何</p>
+<p><strong>比较设计。</strong> 固定训练项目、需求和采样预算，对照K-D树与房间多边形表示，联合统计覆盖、重叠、门连通和两种图多样性；平面与家具阶段分别评价。</p>
+<h2 id="optimizing-corridor-type-apartment-floor-layouts-under-regulatory-constraints-a-hybrid-gasapso-and-swaracocoso-approach">Optimizing corridor-type apartment floor layouts under regulatory constraints: a hybrid GA–SA–PSO and SWARA–CoCoSo approach</h2>
+<p><a href="https://doi.org/10.1108/ECAM-06-2026-1251">Paper</a></p>
+<p>重复计算覆盖1000、1400、1800平方米三种容量情景；1400平方米案例选出五个可行候选，开发者户型组合目标的变化使优选方案从A2转向A3。</p>
+<p><strong>研究设置。</strong> 容量、已编码越南条款、户型组合及偏好 → 可行楼层候选与偏好排序</p>
+<p><strong>比较设计。</strong> 保留同一可行候选集，独立改变偏好权重与户型组合目标，记录排序稳定性；固定评估次数后比较混合搜索与各单算法的可行率及方案覆盖。</p>
+<h2 id="a-multiagent-large-language-modelbased-system-for-early-stage-building-layout-planning">A Multiagent Large Language Model–Based System for Early-Stage Building Layout Planning</h2>
+<p><a href="https://doi.org/10.1061/JCCEE5.CPENG-7723">Paper</a></p>
+<p>Tell2Design实验比较几何质量与语义对齐，并以办公和多公寓案例扩展输入情境；检索、专家协作、气泡图及后续扩散分别承担信息与几何转换。</p>
+<p><strong>研究设置。</strong> 自然语言、边界与可选参考方案 → 气泡图、完整建筑平面及反馈</p>
+<p><strong>比较设计。</strong> 固定基础模型、先例库和总调用预算，交叉控制检索、角色规划和反馈；分别保存需求、气泡图与最终几何，测量每一步的约束保持率。</p>
+<h2 id="multi-stage-diffusion-models-for-accessible-multi-occupancy-layout-generation-and-human-in-the-loop-refinement">Multi-stage diffusion models for accessible multi-occupancy layout generation and human-in-the-loop refinement</h2>
+<p><a href="https://doi.org/10.1016/j.compind.2026.104527">Paper</a></p>
+<p>以MSD衍生标注组织多公寓任务，规则辅助门窗位置标注；评价布局质量、房间类型和开口放置，ADA与IBC检查所编码的通行条件。</p>
+<p><strong>研究设置。</strong> 边界、结构墙、房间掩码、锚点与类型清单 → 布局、门窗、局部修订与IFC模型</p>
+<p><strong>比较设计。</strong> 固定房间布局比较门窗生成与规则放置，再固定开口条件比较局部重生成；记录门连通、路径与净空、未编辑区域保持率以及IFC转换后的几何一致性。</p>
+<h2 id="enhancing-generative-graph-based-optimisation-evaluating-the-impact-of-simulated-annealing-on-genetic-algorithm-efficiency">Enhancing generative graph-based optimisation: evaluating the impact of simulated annealing on genetic algorithm efficiency</h2>
+<p><a href="https://orca.cardiff.ac.uk/id/eprint/187075/">Paper</a></p>
+<p>一个55空间、64条邻接的教育治疗参考图上，每种方法进行30次、100代搜索。最终适应度均值GA–SA为0.751、GA为0.472；最佳个体的合规率另计。</p>
+<p><strong>研究设置。</strong> 55空间及64条加权邻接、面积与宽度要求 → 候选邻接图及空间属性</p>
+<p><strong>比较设计。</strong> 固定参考图和目标权重调度，在相同评估预算下比较固定间隔与停滞触发局部搜索，分开统计30次分布、最佳图和后续几何实现。</p>
+<h2 id="intelligence-assessment-for-diffusion-based-generation-of-gymnasium-field-level-plans-using-deep-learning">Intelligence assessment for diffusion-based generation of gymnasium field-level plans using deep learning</h2>
+<p><a href="https://doi.org/10.1007/s44223-026-00114-w">Paper</a></p>
+<p>200个收集案例筛为149个原始平面，增强后形成三组各434个样本；应用案例生成120个功能块候选。CNN输出为先例来源标签的分类分数，评价阶段另有功能、面积和颜色一致性检查。</p>
+<p><strong>研究设置。</strong> 边界、功能块、LoRA及ControlNet条件 → 筛选功能块、详细平面与分阶段分数</p>
+<p><strong>比较设计。</strong> 先按原项目划分再增强，在同一生成来源内交叉构造功能缺陷与合格样本，比较规则、CNN和建筑师选择，并记录筛选前后候选覆盖与编辑成本。</p>
+<h2 id="the-application-of-a-deep-reinforcement-learning-method-in-performance-based-building-renovation">The application of a deep reinforcement learning method in performance-based building renovation</h2>
+<p><a href="https://doi.org/10.1093/jcde/qwag024">Paper</a></p>
+<p>香港教育楼一个标准层含25个房间、6类功能；房间数量、边界与功能数量保持。表3的PPO年度总负荷374577.67kWh、人流距离89868.00m与原方案、GA分别比较。</p>
+<p><strong>研究设置。</strong> 固定25房间几何、功能数量及活动模型 → 功能分配与能耗/人流评价</p>
+<p><strong>比较设计。</strong> 固定房间几何、功能数量和人员活动规则，匹配PPO与GA的模拟调用预算，分别测功能分配、噪声相邻代理、中心距离代理、能耗与真实通路距离。</p>
+<h2 id="automated-generation-of-housing-layouts-using-graph-rules">Automated generation of housing layouts using graph-rules</h2>
+<p><a href="https://doi.org/10.1016/j.cag.2025.104506">Paper</a></p>
+<p>展示1BHK、2BHK和3BHK住房需求，生成边界为矩形，房间可为非矩形；生成后的外轮廓和房间形状定制由人工调整参与。</p>
+<p><strong>研究设置。</strong> 房间、邻接/禁止邻接及内外位置要求 → 关系图及矩形/正交带尺寸平面</p>
+<p><strong>比较设计。</strong> 以相同房间清单、尺寸及允许邻接为输入，报告图枚举覆盖、几何实现率、首个可行解时间和人工修订量，再按约束冲突程度分组。</p>
+<h2 id="climate-aware-adaptive-regeneration-of-ageing-housing-stock-an-agent-based-framework-for-residential-layout-design-and-optimisation">Climate-Aware Adaptive Regeneration of Ageing Housing Stock: An Agent-Based Framework for Residential Layout Design and Optimisation</h2>
+<p><a href="https://www.researchgate.net/publication/404030040_Climate-Aware_Adaptive_Regeneration_of_Ageing_Housing_Stock_An_Agent-based_Framework_for_Residential_Layout_Design_and_Optimisation">Paper</a></p>
+<p>上海1987年住宅的相邻两户合并个案测试4组功能需求；第3组以种群50、30代优化，报告23个Pareto方案与约24.25小时计算。结构保留与局部干预共同构成改造情境。</p>
+<p><strong>研究设置。</strong> 原始结构、服务核、房间要求与天气 → 改造平面及采光/能耗Pareto方案</p>
+<p><strong>比较设计。</strong> 固定结构、服务核、天气和运行假设，对照功能重排、边界调整和局部结构干预三种自由度，分别保存拆改量、通行、sDA与冷热负荷。</p>
+<h2 id="text-conditioned-irregular-floorplan-generation-via-composable-inpainting-diffusion">Text-conditioned irregular floorplan generation via composable inpainting diffusion</h2>
+<p><a href="https://doi.org/10.1016/j.autcon.2026.107037">Paper</a> · <a href="https://github.com/HangZhangZ/TextPLAN">Code</a></p>
+<p>SwissDwellings衍生数据采用80/10/10划分；Acc以超过一半输入条件兑现计单例成功。完整模型FID5.84和Acc0.87分别描述图像分布与该阈值下的成功率。</p>
+<p><strong>研究设置。</strong> 结构化文字、部分图/草图与边界掩码 → 语义平面图像及提取的房间矢量图</p>
+<p><strong>比较设计。</strong> 在同一任务书下交叉控制文本、图和草图，报告逐条件满足、保护区域保持以及区域条件冲突。</p>
+<h2 id="regulated-creativity-a-hierarchical-parametric-graph-for-regulation-aware-algorithmic-layout-design">Regulated Creativity: A Hierarchical Parametric Graph for Regulation-Aware Algorithmic Layout Design</h2>
+<p>发表／卷期: 2026 · 会期: 2026-09-07/2026-09-11</p>
+<p><a href="https://researchportal.ulisboa.pt/en/publications/regulated-creativity-a-hierarchical-parametric-graph-for-regulati/">Paper</a> · <a href="https://web.ist.utl.pt/antonio.menezes.leitao/ADA/documents/publications_docs/2026_RegulatedCreativity.pdf">PDF</a></p>
+<p>住宅改造示例在意大利Quarto Palazzo既有办公楼上演示模块布局调整，规则集采用葡萄牙RGEU。厨房6m²、卫生间3.5m²等阈值属于论文实现的规则配置；验证为交互案例展示。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>层级参数住宅布局与规则反馈</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>空间关系、尺寸、包含层级与规则配置</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>修改后布局与元素级规则反馈</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>既有办公建筑改住居案例</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>case rule feedback; element violation localization</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>eCAADe2026Vol1pp101–110;conference2026-09-07/11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 在固定结构网格和规则版本下，对面积、开口和轮椅回转空间做单项及联合编辑，统计反馈时延、规则触发、修订次数和修改保持率，并比较逐步反馈与集中末端检查。</p>
+<h2 id="benchmarking-pix2pix-on-floor-plans-shape-grammar-as-a-deterministic-standard-for-model-limits">Benchmarking pix2pix on Floor Plans: Shape Grammar as a Deterministic Standard for Model Limits</h2>
+<p>发表／卷期: 2026 · 会期: 2026-04-26/2026-05-02</p>
+<p><a href="https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits">Paper</a></p>
+<p>源语料含71334条序列，训练子集为500/1000/2000/5000/10000对，验证和测试固定且独立。FPVI由两位评审对500/1000/2000/5000四档每条件10项输出评分并协商；约1000对后的SSIM平台对应固定pix2pix架构和训练协议。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>规则一致合成语料上的直接与分阶段平面生成</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>parti或墙门窗WDW图</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>WDW与带家具平面</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>Ernst与Hong形状语法序列</td>
+</tr>
+<tr>
+<td>训练/验证/测试</td>
+<td>训练五档；单一固定验证/测试划分与训练独立，三种映射共用索引</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>SSIM mean/std; FPR; DPR; FPVI=0.8FPR+0.2DPR; epochs-to-best-validation</td>
+</tr>
+<tr>
+<td>预算</td>
+<td>Adam lr2e-4 beta1=0.5;GAN BCE+L1(lambda100);batch4;maximum100epochs;validation-L1 early stopping patience10</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>CAADRIA2026Vol1pp519–528;conference2026-04-26/2026-05-02</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 锁定语法、划分、渲染和优化设置，交叉比较直接映射、真值墙门窗输入及预测墙门窗级联；随训练量记录SSIM、FPR、DPR、FPVI、收敛轮数和总训练成本。</p>
+<h2 id="automated-building-layout-generation-and-evaluation-through-stakeholder-values">Automated Building Layout Generation and Evaluation through Stakeholder Values</h2>
+<p>首次上线: 2026-05-26 · 发表／卷期: 2026-09-01</p>
+<p><a href="https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/">Paper</a> · <a href="https://github.com/svijaya16/Values-driven-Automated-Layout-Generation-and-Evaluation-VALGEN-">Code</a></p>
+<p>原刊摘要报告生成数百个候选、其中90%具有独特性，并与人工方案作案例比较。物理指标、权重和价值分数分为三个层次；候选独特性描述方案覆盖，性能指标与偏好排序对应各自的评价阶段。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>利益相关方价值驱动的布局生成和选案</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>布局需求与利益相关方权重</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>力导向候选、性能指标及价值分数</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>论文的建筑布局与人工对照案例</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>layout uniqueness; geometric indicators; stakeholder-weighted value scores</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>Firstonline2026-05-26;print2026-09-01;32(3)04026022</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 固定同一候选集和几何指标矩阵，仅改变利益相关方权重，报告排序变化、Pareto覆盖与选案稳定性；另开实验改变生成器，比较相同偏好下的可行候选覆盖。</p>
+<h2 id="a-cross-modal-ai-approach-to-spatial-layout-generation-fusing-graph-text-and-boundary">A Cross-Modal AI Approach to Spatial Layout Generation: Fusing Graph, Text, and Boundary</h2>
+<p>首次上线: 2026-01-22 · 发表／卷期: 2026-01-22</p>
+<p><a href="https://link.springer.com/chapter/10.1007/978-981-95-0974-4_2">Paper</a> · <a href="https://link.springer.com/content/pdf/10.1007/978-981-95-0974-4_2.pdf?pdf=inline+link">PDF</a></p>
+<p>Housegan-Grid衍生图用于墙类别学习；测试图重建平均交叉熵为0.41。生成示例的RAI均超过50%，其中图2.8(8)为RAI57%/REI43%；章节于2026年发表，会议归属CDAC 2024。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>气泡图/边界/文字到房间墙体布局</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>功能气泡图、建筑边界和语言修改</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>网格墙类别及三维房间分隔</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>Housegan-Grid (derived from Housegan)</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>wall-type reconstruction cross-entropy; Room Accessibility Index (RAI); Room Enclosure Index (REI)</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>Firstonline2026-01-22;CDAC2024proceedings,pp19–30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 固定房间程序与边界，分别改变边界复杂度和修改指令，记录墙类别误差、房间围合、门路径连通及受保护房间的变化量，并分开报告重建测试与新布局生成。</p>
+<h2 id="single-stage-graph-based-floorplan-generation">Single-Stage Graph-Based Floorplan Generation</h2>
+<p>首次上线: 2026-07-13 · 发表／卷期: 2026-07-13</p>
+<p><a href="https://doi.org/10.1109/ACCESS.2026.3712766">Paper</a></p>
+<p>RPLAN采用74000/3000/3000划分，评测生成3000图。5M参数模型FID19.14，移除对齐损失为149.86；同表GSDiff为29M/FID4.83。图断连9.5%/18.2%与交叉边样本36.6%/2.3%分别描述本方法/GSDiff的结构表现。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>交点数条件的墙图联合生成</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>墙交点数与噪声图</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>墙交点坐标、连接与房间类型渲染</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>RPLAN;GSDiff graph preprocessing</td>
+</tr>
+<tr>
+<td>训练/验证/测试</td>
+<td>74000/3000/3000</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>FID; disconnected graph percent; crossing-sample percent; crossing penetration distance; seconds per sample; parameters</td>
+</tr>
+<tr>
+<td>预算</td>
+<td>6-layer GraphTransformer hidden256/8heads;1Mtraining steps,batch128,AdamWlr1e-3,weightdecay1e-4;RTX3090~72h;1000samplingsteps;timingbatch1</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>Publication2026-07-13;currentversion2026-07-24;IEEEAccess14pp111227–111239</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 匹配节点数分布、训练划分、渲染和采样步数，比较联合与分阶段图生成；分开统计FID、连通、交叉严重度、正交误差、内存与单样本耗时，并保存几何修复前后结果。</p>
+<h2 id="multi-objective-generative-design-of-floor-plans-and-windows-for-energy-use-thermal-comfort-and-daylight-performance-in-a-seoul-apartment-unit">Multi-objective generative design of floor plans and windows for energy use, thermal comfort, and daylight performance in a Seoul apartment unit</h2>
+<p>发表／卷期: 2026-12-01</p>
+<p><a href="https://doi.org/10.1016/j.buildenv.2026.115357">Paper</a></p>
+<p>单个首尔公寓评价48156个独特候选，其中23.32%较基准同时改善三目标；不同目标偏好对应不同窗配置，较高采光表现关联过量日照减少。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>固定任务书的平面—窗联合优化</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>三卧室公寓、窗参数与首尔天气</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>候选布局及三目标性能</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>annual energy use; thermal comfort; useful daylight illuminance; Pareto tradeoffs</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>发表／卷期: 2026-12-01</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 48156 unique evaluated alternatives; 1 Seoul apartment case</p>
+<p><strong>比较设计。</strong> 同一公寓和模拟预算下比较仅优化房间、仅优化窗与联合优化，同时报告有效方案比例和三目标Pareto前沿。</p>
+<h2 id="freelayout-free-range-multi-modal-input-to-free-form-floorplan-generation">FreeLayout: Free range multi-modal input to free form floorplan generation</h2>
+<p>发表／卷期: 2026-11</p>
+<p><a href="https://doi.org/10.1016/j.aei.2026.105110">Paper</a></p>
+<p>在SwissDwellings、MSD及RPLAN上组织完整与稀疏输入实验，分别评价层级一致性、邻接、边界及程序语义。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>跨尺度部分条件平面生成</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>整层边界、文本、关系图与草图</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>分户与房间级布局</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>constraint adherence; layout coherence; boundary adherence; sparse-input robustness</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>发表／卷期: 2026-11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 固定各尺度可见条件，分别评价整层到户型的一致性、局部条件满足及修复成本，并按房间规模分层。</p>
+<h2 id="masked-irregular-layout-planning-from-partial-input-with-fused-modalities">Masked irregular layout planning from partial input with fused modalities</h2>
+<p>发表／卷期: 2026-10</p>
+<p><a href="https://doi.org/10.1016/j.autcon.2026.107120">Paper</a> · <a href="https://github.com/HangZhangZ/MaskLayout">Code</a></p>
+<p>原基准包含超过43000个不规则环境中的公寓布局，生成后对齐将矢量修订为房间多边形；可在原始输出和对齐结果上分别评价。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>部分属性条件下的不规则布局补全</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>不规则边界与部分房间属性</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>房间矢量及对齐多边形</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>semantic consistency; partial-condition adherence; polygon quality; decoding cost</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>发表／卷期: 2026-10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> &gt;43000 apartment layouts; 6 modeled attribute types</p>
+<p><strong>比较设计。</strong> 使用相同遮挡和边界，系统改变缺失区域；同时测补全质量及模型对已给定几何的改动。</p>
+<h2 id="integrating-spatial-and-structural-considerations-in-floor-plan-transformations-of-historic-masonry-buildings">Integrating spatial and structural considerations in floor plan transformations of historic masonry buildings</h2>
+<p>发表／卷期: 2026-07</p>
+<p><a href="https://doi.org/10.1016/j.autcon.2026.106878">Paper</a></p>
+<p>历史砌体改造案例展示多种干预策略的性能与成本权衡；空间方案、结构方案和二者组合分别组织评价。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>历史建筑空间与结构协调改造</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>既有砌体、住宅需求及干预约束</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>公寓分配与结构干预组合</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>static eccentricity; construction/demolition cost; spatial quality; intervention tradeoffs</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>发表／卷期: 2026-07</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 在相同预算下加入联合搜索对照，报告空间合格、结构目标、干预成本和不兼容候选组合。</p>
+<h2 id="a-deep-reinforcement-learning-driven-method-for-generating-alternative-architectural-spatial-layouts">A deep reinforcement learning-driven method for generating alternative architectural spatial layouts</h2>
+<p>发表／卷期: 2026-07-15</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2026.117198">Paper</a></p>
+<p>原住宅场景在训练后74秒内生成满足给定条件的布局；生成耗时、适应训练和能效评价各保留独立预算。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>房间多智能体目标驱动布局</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>房间任务书及环境条件</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>多目标空间替代方案</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>adjacency; orientation; energy objective; generation time; adaptation cost</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>发表／卷期: 2026-07-15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 74 reported post-training generation seconds upper bound</p>
+<p><strong>比较设计。</strong> 比较零新增学习、固定预算适应与从头训练，分别记录任务书保持、适应成本及独立模拟结果。</p>
+<h2 id="adjacency-driven-floor-plan-generation-with-pix2pix-a-hybrid-user-centered-workflow">Adjacency-driven floor plan generation with Pix2Pix: a hybrid user-centered workflow</h2>
+<p>首次上线: 2026-06-03 · 发表／卷期: 2026-06-03</p>
+<p><a href="https://doi.org/10.1007/s44223-026-00123-9">Paper</a></p>
+<p>100对住宅图像、256²分辨率和500轮训练用于图像翻译；8人探索性研究比较前后两轮操作，邻接Jaccard、面积偏差、私密一致与中心距离分项计分。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>邻接符号反馈与图像生成协作</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>邻接矩阵、隐私区域与草图</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>布局图像、规则反馈与用户修订</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>adjacency Jaccard; size deviation; privacy consistency; center-distance circulation proxy; task time</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首次上线: 2026-06-03 · 发表／卷期: 2026-06-03</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 100 paired residential images; 8 exploratory participants; 500 training epochs; 256 pixels per image side</p>
+<p><strong>比较设计。</strong> 平衡任务顺序，对比规则、生成器及二者组合，并在图片和矢量转换后重新检查矩阵中的同一需求。</p>
+<h2 id="chatassistdesign-a-language-interactive-framework-for-iterative-vector-floorplan-generation-via-conditional-diffusion">ChatAssistDesign: A language-interactive framework for iterative vector floorplan generation via conditional diffusion</h2>
+<p>发表／卷期: 2026-06</p>
+<p><a href="https://doi.org/10.1016/j.inffus.2025.104091">Paper</a></p>
+<p>对话、初始布局与修改范围共同定义迭代任务；可逐轮追踪新要求、兼容条件及未编辑区域。正式卷期为2026年6月。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>语言交互的迭代矢量生成</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>用户对话、初始平面与修改范围</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>更新的矢量布局</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>text/layout alignment; local edit quality; condition preservation; interaction cost</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>发表／卷期: 2026-06</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 固定初始平面和修改序列，分别测新需求完成、早先兼容条件保持以及整段对话的时间与调用成本。</p>
+<h2 id="space-layout-automation-and-optimization-for-energy-efficient-buildings-a-multi-objective-evolutionary-approach-with-machine-learning-analytics">Space layout automation and optimization for energy-efficient buildings: A multi-objective evolutionary approach with machine learning analytics</h2>
+<p>首次上线: 2026-02-22 · 发表／卷期: 2026-05-01</p>
+<p><a href="https://doi.org/10.1016/j.enbuild.2026.117213">Paper</a></p>
+<p>固定轮廓与围护结构的案例中，热区拓扑优化最高降低5.5%能耗，主要收益来自制冷；空间变量和负荷分项共同构成结果条件。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>固定轮廓的热区拓扑优化</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>混合用途空间与固定围护结构</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>拓扑方案及模拟负荷</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>energy use; cooling/heating components; Pareto performance; feature attribution</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首次上线: 2026-02-22 · 发表／卷期: 2026-05-01</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 在相同模拟预算下比较仅拓扑和包含几何的优化，保留全年与分项负荷，并明确每组可改变的设计变量。</p>
+<h2 id="deep-learning-and-computer-vision-for-small-residential-space-layout-generation-and-quantitative-evaluation">Deep learning and computer vision for small residential space layout generation and quantitative evaluation</h2>
+<p>发表／卷期: 2026-05-15</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2026.116144">Paper</a></p>
+<p>14373张平面用于图纸分析，30平方米案例提供住户评价；Spearman0.92描述评分排序相关，两种评价单位分别组织。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>小住宅生成结果的定量评价</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>小住宅平面、候选布局及住户评价</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>分项指标及排序</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>spatial openness; circulation; functional adaptation; Spearman rank correlation</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>发表／卷期: 2026-05-15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 14373 analyzed floorplans; 30 m² in the resident-evaluation case</p>
+<p><strong>比较设计。</strong> 分别留出户型和评价者；比较评分器时固定生成器，报告分项排序相关及最差群体结果。</p>
+<h2 id="proactive-health-oriented-residential-floor-plan-generation-via-controllable-multi-agent-deep-reinforcement-learning">Proactive health oriented residential floor plan generation via controllable multi agent deep reinforcement learning</h2>
+<p>发表／卷期: 2026-04</p>
+<p><a href="https://doi.org/10.1016/j.dibe.2026.100934">Paper</a></p>
+<p>原研究以几何合规、房间连接、健康导向宜居性指标及专家评价检验奖励设计；各指标按空间目标分别解释。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>健康导向空间奖励的可控生成</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>住宅约束与空间目标</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>目标驱动住宅布局</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>geometric compliance; room connectivity; habitability proxies; expert evaluation</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>发表／卷期: 2026-04</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 固定任务书逐项消融奖励，分别记录几何、活动机会与独立行为评价，使空间代理目标和行为效果各有对应指标。</p>
+<h2 id="floorplan-generation-by-alternating-geometry-and-semantics-optimization">Floorplan Generation by Alternating Geometry and Semantics Optimization</h2>
+<p>首次上线: 2026-03-30 · 发表／卷期: 2026-03-30</p>
+<p><a href="https://doi.org/10.1111/cgf.70370">Paper</a> · <a href="https://wutomwu.github.io/publications/2026-FloorplanGSO/paper.pdf">Project</a></p>
+<p>几何位置与语义分区分别进入迭代优化，适合在相同条件下比较多样性、房间形状与关系保持。正式首次上线2026年3月30日。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>几何与语义交替优化</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>边界、拓扑或气泡图</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>房间包围盒、语义图与矢量平面</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>layout diversity; geometric quality; topological consistency</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首次上线: 2026-03-30 · 发表／卷期: 2026-03-30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 对齐修正预算，对比固定语义和交替语义更新，逐轮测几何、标签、关系及修复次数。</p>
+<h2 id="tlcplan-a-twolevel-codebook-based-network-for-endtoend-vector-floorplan-generation">TLC‐Plan: A Two‐Level Codebook Based Network for End‐to‐End Vector Floorplan Generation</h2>
+<p>首稿: 2026-02-06 · 首次上线: 2026-03-30 · 发表／卷期: 2026-03-30</p>
+<p><a href="https://doi.org/10.1111/cgf.70360">Paper</a> · <a href="https://github.com/w695874/TLC-PLAN">Code</a></p>
+<p>RPLAN与LIFULL分别评价层级生成；原摘要RPLAN FID1.84/MSE2.06保留各自指标定义。首稿2026年2月6日，正式首次上线3月30日。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>边界条件的两层码本矢量生成</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>建筑边界与入口</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>语义包围盒与房间多边形</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>FID; MSE; vector geometry; topological consistency</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-02-06 · 首次上线: 2026-03-30 · 发表／卷期: 2026-03-30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 2 codebook levels</p>
+<p><strong>比较设计。</strong> 固定码本容量和采样预算，把重构、房间位置、多边形形状和联合条件误差分别报告。</p>
+<h2 id="housetune-two-stage-floorplan-generation-with-llm-assistance">HouseTune: Two-Stage Floorplan Generation with LLM Assistance</h2>
+<p>首稿: 2024-11-19 · 发表／卷期: 2026</p>
+<p><a href="https://doi.org/10.1609/aaai.v40i16.38417">Paper</a> · <a href="https://ojs.aaai.org/index.php/AAAI/article/download/38417/42379">PDF</a></p>
+<p>正式AAAI论文用GPT-4o提取10000个初始方案，六房任务开展消融；FID、图编辑兼容度和IoU分别评价，单阶段/两阶段表与跨方法主表分开。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>语言初稿与扩散细化</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>自然语言、提示示例及初始布局</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>细化后的住宅平面</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>FID/diversity; graph-edit compatibility; subjective realism; macro/micro IoU</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2024-11-19 · 发表／卷期: 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 10000 LLM-extracted initial solutions; 6 rooms in ablation task</p>
+<p><strong>比较设计。</strong> 对相同初始布局替换修正器，再固定修正器比较语言模型，报告任务书保持及端到端耗时。</p>
+<h2 id="residential-ecg-ai-driven-one-step-generation-of-low-energy-residential-floor-plans">Residential-ECG: AI-driven one-step generation of low-energy residential floor plans</h2>
+<p>发表／卷期: 2026-02-01</p>
+<p><a href="https://doi.org/10.1016/j.scs.2026.107134">Paper</a></p>
+<p>能耗预测R²、候选资料筛选收益和生成结果的能耗变化属于不同评价环节，可分别追踪原候选、筛选集与生成方案。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>能耗条件的一步住宅布局生成</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>住宅布局及能耗条件</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>低能耗候选平面</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>surrogate R²; candidate selection gain; generated-layout energy change</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>发表／卷期: 2026-02-01</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 固定天气、时程与平面来源，独立模拟随机和优化输出，并把离线数据构建与在线生成成本分列。</p>
+<h2 id="fp-mae-a-self-supervised-model-for-floorplan-generation-with-incomplete-inputs">FP-MAE: A Self-Supervised Model for Floorplan Generation with Incomplete Inputs</h2>
+<p>首次上线: 2026-01-29 · 发表／卷期: 2026-01-29</p>
+<p><a href="https://doi.org/10.3390/buildings16030558">Paper</a></p>
+<p>原方法在7000/500/500张图像上训练、验证和测试，颜色编码与几何增强分别处理；可见patch分布和缺失区域共同影响重建。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>不完整平面图像的自监督补全</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>部分可见线稿或色彩图</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>补全后的二维图像</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>原论文的案例、图纸或布局资料</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>image reconstruction; visible-region preservation; mask-pattern sensitivity</td>
+</tr>
+<tr>
+<td>泛化评价</td>
+<td>按论文的任务和案例分别评价；跨项目留出可按建议比较实施</td>
+</tr>
+<tr>
+<td>划分控制</td>
+<td>建议按原项目、住户和关联图纸分组，再构造增强或多轮任务</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首次上线: 2026-01-29 · 发表／卷期: 2026-01-29</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 7000 training images; 500 validation images; 500 test images</p>
+<p><strong>比较设计。</strong> 固定遮挡和可见信息，测试已有区域保持、重建房间连接及不同缺失面积比例的影响。</p>
+<h2 id="climate-adaptive-building-design-through-explainable-ai-3d-spatial-layout-automation-and-evolutionary-optimization-across-climate-zones">Climate-adaptive building design through explainable AI: 3D spatial layout automation and evolutionary optimization across climate zones</h2>
+<p>首次上线: 2025-12-23 · 发表／卷期: 2026-01-15</p>
+<p><a href="https://doi.org/10.1016/j.jobe.2025.115028">Paper</a> · <a href="https://www.cribelab.org/publications/climate-adaptive-building-design-through-explainable-ai-3d-spatial-layout-automation-and-evolutionary-optimization-across-climate-zones">Project</a></p>
+<p>同一八层办公原型在五城市气候下评价，采暖与制冷负荷分别计量。可固定运行条件比较气候响应，再留出建筑原型，并对SHAP提示的调整重新模拟。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>Climate-adaptive building design through explainable AI: 3D spatial layout automation and evolutionary optimization across climate zones</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>网格/几何约束、办公原型与气候</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>三维空间布局及采暖制冷评价</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Heating load; Cooling load; Re-simulation; Climate/prototype transfer</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首次上线: 2025-12-23 · 发表／卷期: 2026-01-15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 8 office prototype floors; 5 city climates</p>
+<p><strong>比较设计。</strong> 先固定几何和运行条件只改变天气，再留出一种建筑原型，并对SHAP提出的空间调整做受控重新模拟。</p>
+<h2 id="boundary-constrained-diffusion-models-for-floorplan-generation-balancing-realism-and-diversity">Boundary-Constrained Diffusion Models for Floorplan Generation: Balancing Realism and Diversity</h2>
+<p>首稿: 2026-02-02 · 发表／卷期: 2026</p>
+<p><a href="https://doi.org/10.14428/esann/2026.es2026-75">Paper</a></p>
+<p>固定边界条件下联合报告边界服从、FID和Diversity Score，并按训练时长及引导强度组织比较；留出轮廓用于检验数据先验对生成分布的影响。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>Boundary-Constrained Diffusion Models for Floorplan Generation: Balancing Realism and Diversity</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>建筑边界与房间条件</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>条件化平面分布</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Boundary adherence; FID; Diversity Score; Outline holdout</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-02-02 · 发表／卷期: 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 固定边界和房间条件，扫描引导强度，同时报告有效性、FID、多样性与留出轮廓表现。</p>
+<h2 id="cg-floor-centroid-guided-diffusion-for-large-scale-floorplan-generation">CG-Floor: Centroid-Guided Diffusion for Large-Scale Floorplan Generation</h2>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Lian_CG-Floor_Centroid-Guided_Diffusion_for_Large-Scale_Floorplan_Generation_CVPR_2026_paper.html">Paper</a> · <a href="https://github.com/franklhj/CG-Floor">Code</a> · <a href="https://cic.tju.edu.cn/faculty/likun/projects/CG-Floor/index.html">Project</a></p>
+<p>质心与尺寸、复杂房间形状、门窗生成和三维转换分阶段评价。比较可固定房间数及结构条件，分别消融SASCH、码本和潜扩散，并记录连接、几何及局部编辑保持。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>CG-Floor: Centroid-Guided Diffusion for Large-Scale Floorplan Generation</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>场景关系图与结构图像</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>大规模房间布局及门窗</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Semantic/connection agreement; FID; Geometry; Edit preservation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 固定房间数和输入信息，对比位置形状耦合与解耦生成，再检查物理尺度和转换的敏感性。</p>
+<h2 id="directly-from-alpha-to-omega-controllable-end-to-end-vector-floor-plan-generation">Directly from Alpha to Omega: Controllable End-to-End Vector Floor Plan Generation</h2>
+<p>首稿: 2026-02-23 · 发表／卷期: 2026-07</p>
+<p><a href="https://doi.org/10.1109/tvcg.2026.3665422">Paper</a></p>
+<p>边界输入下分别评价拓扑、几何与用户控制。可对齐参数、条件和推理预算比较联合及分阶段生成，再按尺寸、门连接、覆盖与多样性分解误差。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>Directly from Alpha to Omega: Controllable End-to-End Vector Floor Plan Generation</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>外边界及拓扑几何条件</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>可控矢量平面</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Topology; Geometry; Dimension error; Diversity</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-02-23 · 发表／卷期: 2026-07</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 对齐参数和推理预算比较联合与分阶段模型，按关系要求和几何要求分解错误。</p>
+<h2 id="generative-floor-plan-design-with-llms-via-reinforcement-learning-with-verifiable-rewards">Generative Floor Plan Design with LLMs via Reinforcement Learning with Verifiable Rewards</h2>
+<p>首稿: 2026-05-13 · 发表／卷期: 2026-07</p>
+<p><a href="https://aclanthology.org/2026.findings-acl.1326/">Paper</a> · <a href="https://github.com/ludolara/floor-plan-rlvr">Code</a></p>
+<p>面积、尺寸、连接和重叠分别计分，再报告全部条件同时满足率。可固定采样与筛选预算，分解SFT和可验证奖励的贡献，并按房间数量检验复杂度。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>Generative Floor Plan Design with LLMs via Reinforcement Learning with Verifiable Rewards</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>房间数值要求与连接任务书</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>结构化文本平面</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Numerical adherence; Connectivity; Overlap; Joint success</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-05-13 · 发表／卷期: 2026-07</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 固定采样预算逐项加入奖励，报告每类条件、全部条件同时满足、原始候选合格及筛选后的结果。</p>
+<h2 id="greenplanner-practical-floorplan-layout-generation-via-an-energy-aware-and-function-feasible-generative-framework">GreenPlanner: Practical Floorplan Layout Generation via an Energy-Aware and Function-Feasible Generative Framework</h2>
+<p>首稿: 2025-11-29</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Zeng_GreenPlanner_Practical_Floorplan_Layout_Generation_via_an_Energy-Aware_and_Function-Feasible_CVPRF_2026_paper.html">Paper</a></p>
+<p>功能评价器、能耗代理与生成候选分层评价。PDE的回归一致性、训练集筛选和生成阶段的Rationality及ΔEUI分别报告，可在相同候选预算下独立模拟入选与随机方案。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>GreenPlanner: Practical Floorplan Layout Generation via an Energy-Aware and Function-Feasible Generative Framework</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>功能与性能要求及平面条件</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>性能导向的候选平面</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Evaluator regression; Rationality; Delta EUI; Independent simulation</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2025-11-29</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 对齐开口处理和候选预算，报告能耗与功能的Pareto关系，并独立模拟入选和随机平面。</p>
+<h2 id="layoutbridge-anisotropic-brownian-bridges-for-public-indoor-floorplan-generation">LayoutBridge: Anisotropic Brownian Bridges for Public Indoor Floorplan Generation</h2>
+<p><a href="https://neurips.cc/virtual/2026/poster/152710">Paper</a> · <a href="https://github.com/lalalalaxxx/LayoutBridge">Code</a></p>
+<p>PISF的3517个公共空间平面与住宅基准分别评价。可按开放走廊、房间数量和非轴对齐形状分组，固定条件信息与采样预算，联合报告BIoU、FID、连接和几何。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>LayoutBridge: Anisotropic Brownian Bridges for Public Indoor Floorplan Generation</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>结构条件与空间布局要求</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>公共室内平面</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>BIoU; FID; Connectivity; Geometry</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 3517 public indoor floorplans</p>
+<p><strong>比较设计。</strong> 按走廊开放程度、房间数和非轴对齐分层，在相同条件信息下测连接与几何。</p>
+<h2 id="tokenization-allows-multimodal-large-language-models-to-understand-generate-and-edit-architectural-floor-plans">Tokenization Allows Multimodal Large Language Models to Understand, Generate and Edit Architectural Floor Plans</h2>
+<p>首稿: 2026-03-12</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Tokenization_Allows_Multimodal_Large_Language_Models_to_Understand_Generate_and_CVPR_2026_paper.html">Paper</a> · <a href="https://housemind.github.io/">Project</a> · <a href="https://cloud.tsinghua.edu.cn/f/7cbe9e7039f843e78236/">Data</a></p>
+<p>房间实例token的理解、生成及编辑分别评价。可固定房间条件和编辑范围，联报解析、原始几何、后处理几何与未改实例保持，并按文本任务和补全任务分组。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>Tokenization Allows Multimodal Large Language Models to Understand, Generate and Edit Architectural Floor Plans</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>房间实例token、图像或文本条件</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>理解结果、布局与局部编辑</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Parsing; Geometry before/after processing; Edit preservation</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-03-12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 采用相同房间编辑和补全遮挡，分别测token理解、原始几何、修复后几何及未改实例保持。</p>
+<h2 id="unified-vector-floorplan-generation-via-markup-representation">Unified Vector Floorplan Generation via Markup Representation</h2>
+<p>首稿: 2026-04-06</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Shiohara_Unified_Vector_Floorplan_Generation_via_Markup_Representation_CVPR_2026_paper.html">Paper</a> · <a href="https://mapooon.github.io/FMLPage/">Project</a></p>
+<p>单层布局中的边界、房间及门共享标记语法。可分别评价无条件、边界、关系图和补全任务，固定可见属性，再检查变长解析、关系保持和新条件组合。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>Unified Vector Floorplan Generation via Markup Representation</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>边界、房间门标记及部分条件</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>变长矢量平面序列</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Parsing validity; Condition adherence; Topology; Geometry</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-04-06</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 对齐各任务输入属性，分别测解析、关系保持、几何及新条件组合的迁移。</p>
+<h2 id="what-a-comfortable-world-ergonomic-principles-guided-apartment-layout-generation">What a Comfortable World: Ergonomic Principles Guided Apartment Layout Generation</h2>
+<p>首稿: 2026-04-09</p>
+<p><a href="https://diglib.eg.org/handle/10.2312/egs20261019">Paper</a> · <a href="https://github.com/Musialski-Research-Group/WhatAComfortableWorld">Code</a> · <a href="https://comfortableworld.github.io/">Project</a></p>
+<p>论文案例的人体工学代价为0.502→0.353 m，完整覆盖为79.83%→74.19%，两项共同报告。可扫描损失权重，并固定真值边界及入口，联合检查覆盖、邻近和门路径。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>What a Comfortable World: Ergonomic Principles Guided Apartment Layout Generation</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>边界、入口与房间序列</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>人体工学引导的公寓布局</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Ergonomic cost m; Full coverage; Proximity; Door paths</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-04-09</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 扫描损失权重，同时测覆盖、邻近代价、有效门连接路径及独立建筑偏好。</p>
+<h2 id="nestwork-conditional-3d-furnished-house-layout-generation-through-latent-heterogeneous-graph-diffusion">Nestwork: Conditional 3D Furnished House Layout Generation through Latent Heterogeneous Graph Diffusion</h2>
+<p>发表／卷期: 2026-06</p>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Miao_Nestwork_Conditional_3D_Furnished_House_Layout_Generation_through_Latent_Heterogeneous_CVPR_2026_paper.html">Paper</a></p>
+<p>3D-FRONT室内域中按条件完整度评价房间与家具联合生成。可固定可见属性，比较先房间、先家具及联合策略，分别记录放置、通达、修改保持和建筑实体转换。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>Nestwork: Conditional 3D Furnished House Layout Generation through Latent Heterogeneous Graph Diffusion</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>房间家具异构图及掩码条件</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>带家具的三维住宅布局</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Placement; Accessibility; Edit preservation; Geometry conversion</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>发表／卷期: 2026-06</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 对齐可见属性，比较先房间、先家具和联合生成，测放置、通达及修改保持。</p>
+<h2 id="housebench-would-you-live-in-a-generated-floor-plan">HouseBench: Would You Live in a Generated Floor Plan?</h2>
+<p>首稿: 2026-12-01</p>
+<p><a href="https://arxiv.org/abs/2612.01873">Paper</a> · <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Code</a> · <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Data</a></p>
+<p>300套住宅形成隐藏参考任务书，32模型按输入条件及复杂度比较。可固定评审器版本，联合报告五维缺陷、确定性拓扑几何和独立人员偏好，并检验跨地区评价稳定性。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>HouseBench: Would You Live in a Generated Floor Plan?</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>隐藏参考的住宅任务书</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>缺陷级评审和模型比较</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Requirement/defect scores; Connectivity; Human agreement</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-12-01</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 300 reference dwellings; 32 evaluated models</p>
+<p><strong>比较设计。</strong> 固定任务书和评审器版本，按房间数与约束数量分层，对照独立建筑师的缺陷定位和候选排序。</p>
+<h2 id="spatial-precedent-as-generative-resource-a-retrieval-and-adaptation-framework-for-residential-floor-plan-design">Spatial Precedent as Generative Resource: A Retrieval and Adaptation Framework for Residential Floor Plan Design</h2>
+<p>首稿: 2026-11-30</p>
+<p><a href="https://arxiv.org/abs/2612.00528">Paper</a></p>
+<p>100个案例用于适应评价，64维描述符连接边界、入口与房间组成。可固定检索库，按先例覆盖程度报告匹配、ARAP适应、修正和房间保持，并记录修改时间。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>Spatial Precedent as Generative Resource: A Retrieval and Adaptation Framework for Residential Floor Plan Design</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>目标边界与先例库</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>可追溯先例的适应平面</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Adaptation score; Entrance alignment; Geometry; Editing time</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-11-30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 100 evaluation cases; 64 descriptor dimensions</p>
+<p><strong>比较设计。</strong> 固定检索库，依次测关系匹配、适应后的几何可行率、保留房间及总修改时间，并按先例覆盖程度分组。</p>
+<h2 id="floorsight-constraint-guided-generation-of-floorplan-room-graphs">FloorSight: Constraint-Guided Generation of Floorplan Room Graphs</h2>
+<p>首稿: 2026-11-28</p>
+<p><a href="https://arxiv.org/abs/2611.38814">Paper</a></p>
+<p>精确可行状态与认证作用于房间图要求。可分别报告稀有任务书成功、修复编辑和筛选采样，再追踪已认证关系在扩散几何落地后的保持率。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>FloorSight: Constraint-Guided Generation of Floorplan Room Graphs</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>部分房间图与用户关系要求</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>满足定义要求的房间图</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Brief success; Repair edits; Filtering draws; Geometry-stage adherence</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-11-28</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 把已认证关系追踪到几何落地后，在相同采样预算下比较图阶段、最终阶段和逐次转换检查的约束保持率。</p>
+<h2 id="renolayout-unified-floorplan-renovation-and-furniture-layout-for-constraint-aware-residential-design">RenoLayout: Unified Floorplan Renovation and Furniture Layout for Constraint-Aware Residential Design</h2>
+<p>首稿: 2026-10-15</p>
+<p><a href="https://arxiv.org/abs/2610.21366">Paper</a></p>
+<p>200个真实前后改造案例与123项设计点分别计量。可对齐不可变结构及设计点集合，评价几何代码执行、结构保持、家具放置和逐项修改完成。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>RenoLayout: Unified Floorplan Renovation and Furniture Layout for Constraint-Aware Residential Design</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>既有住宅状态与设计点集合</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>改造及家具几何程序</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Execution; Immutable-structure preservation; Placement; Request completion</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-10-15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 200 real renovation cases; 123 design points</p>
+<p><strong>比较设计。</strong> 比较先房间、先家具与联合修改，逐项记录不可改结构保持、几何执行成功率和每项修改需求的完成情况。</p>
+<h2 id="mitigating-domain-shift-in-conditioned-floor-plan-generation-synthetic-pre-training-for-data-efficient-adaptation">Mitigating Domain Shift in Conditioned Floor Plan Generation: Synthetic Pre-training for Data-Efficient Adaptation</h2>
+<p>首稿: 2026-07-07</p>
+<p><a href="https://arxiv.org/abs/2607.06483">Paper</a></p>
+<p>三种来源语料构成跨域比较，几何合法性和建筑偏好分别计分。可固定目标域标注预算，比较真实与合成初始化，并按来源建筑划分测试迁移方向。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>Mitigating Domain Shift in Conditioned Floor Plan Generation: Synthetic Pre-training for Data-Efficient Adaptation</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>源域语料、合成预训练和目标适应样本</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>跨域条件平面</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Geometry validity; Architectural preference; Target-label efficiency</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-07-07</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 3 source corpora</p>
+<p><strong>比较设计。</strong> 固定真实数据适应预算，按建筑及来源划分，分别测几何合法性与建筑偏好，并比较各方向的迁移。</p>
+<h2 id="dplan-minimal-connectivity-to-floorplan-generation">DPLAN: Minimal Connectivity to Floorplan Generation</h2>
+<p>首稿: 2026-06-19</p>
+<p><a href="https://arxiv.org/abs/2606.21159">Paper</a></p>
+<p>矩形地块支持门连接与禁止邻接任务，矩形或正交分区分别记录。可使用匹配的可行/不可行任务书，检查门路径、重叠、空隙及求解时间，并显式记录尺度条件。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>DPLAN: Minimal Connectivity to Floorplan Generation</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>矩形地块、门连接及禁止邻接</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>矩形或正交空间分区</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Door/non-adjacency adherence; Overlap/gaps; Runtime</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-06-19</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 使用匹配的可行与不可行任务书，逐项测必需门连接、禁止邻接、几何重叠及得到可实现分区的时间。</p>
+<h2 id="hypergraphformer-learning-hypergraphs-from-llms-for-editable-floor-plan-generation">HypergraphFormer: Learning Hypergraphs from LLMs for Editable Floor Plan Generation</h2>
+<p>首稿: 2026-05-18</p>
+<p><a href="https://arxiv.org/abs/2605.18932">Paper</a></p>
+<p>超图关系、几何落地与局部编辑分别评价。可对齐房间关系及不规则边界，固定监督与采样预算，联合报告关系一致、几何、域外数据效率及编辑后保持。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>HypergraphFormer: Learning Hypergraphs from LLMs for Editable Floor Plan Generation</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>房间超图文本与不规则边界</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>可编辑条件平面</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Hypergraph consistency; Geometry; Data efficiency; Edit preservation</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-05-18</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 对齐房间关系和边界信息，分别测超图一致、几何落地以及局部编辑后的条件保持。</p>
+<h2 id="rethinking-floorplan-generation-with-space-syntax-from-design-theory-to-model-improvement">Rethinking Floorplan Generation with Space Syntax: From Design Theory to Model Improvement</h2>
+<p>首稿: 2026-02-26</p>
+<p><a href="https://arxiv.org/abs/2602.22507">Paper</a></p>
+<p>v4以四个住宅语料、15个国家的功能分布建立比较，并在五个扩散骨干上评价后训练。可固定任务书扫描理论奖励，联合报告IPD、PIAD、门路径及独立使用反馈。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>Rethinking Floorplan Generation with Space Syntax: From Design Theory to Model Improvement</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>平面通行图及空间句法反馈</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>理论引导的评价与后训练布局</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>IPD; PIAD; Door paths; Independent use evaluation</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2026-02-26</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规模。</strong> 4 residential corpora; 15 countries; 5 diffusion backbones</p>
+<p><strong>比较设计。</strong> 在同一任务书上扫描理论奖励权重，同时测图整合度、实际门连接路径及独立使用评价。</p>
+<h2 id="floorplanqa-a-benchmark-for-spatial-reasoning-in-llms-using-structured-representations">FloorplanQA: A Benchmark for Spatial Reasoning in LLMs using Structured Representations</h2>
+<p>首稿: 2025-07-10</p>
+<p><a href="https://proceedings.mlr.press/v306/rodionov26a.html">Paper</a> · <a href="https://github.com/OldDeLorean/FloorplanQA">Code</a></p>
+<p>JSON/XML布局用于诊断距离、可见性、路径和放置推理。可固定布局与查询，比较自由代码及经过验证的几何工具，分别记录执行、数值、物理约束和调用成本。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>FloorplanQA: A Benchmark for Spatial Reasoning in LLMs using Structured Representations</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>结构化室内布局与空间查询</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>空间推理回答及诊断分数</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Execution; Numerical accuracy; Physical-constraint adherence; Cost</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2025-07-10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 使用相同布局比较自由Python与经过验证的几何或求解接口，分别测执行、数值、规划正确率及成本。</p>
+<h2 id="floorplan-deepseek-fpds-a-multimodal-approach-to-floorplan-generation-using-vector-based-next-room-prediction">FloorPlan-DeepSeek (FPDS): A multimodal approach to floorplan generation using vector-based next room prediction</h2>
+<p>首稿: 2025-06-12</p>
+<p><a href="https://conf.dap.tuwien.ac.at/preprints/ecaade2025/ecaade2025_128.pdf">Paper</a></p>
+<p>eCAADe研究以逐房间向量预测连接渐进设计。可固定中途条件和已生成房间，分别报告后续生成、房间保持、图像指标与几何检查。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>FloorPlan-DeepSeek (FPDS): A multimodal approach to floorplan generation using vector-based next room prediction</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>已生成房间及后续条件</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>自回归逐房间平面</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>FID; PSNR; SSIM; Room preservation; Geometry</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2025-06-12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 在生成中途加入条件，测后续房间成功、已生成房间保持、修复及交互时间。</p>
+<h2 id="maskplan-masked-generative-layout-planning-from-partial-input">MaskPLAN: Masked Generative Layout Planning from Partial Input</h2>
+<p><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_MaskPLAN_Masked_Generative_Layout_Planning_from_Partial_Input_CVPR_2024_paper.html">Paper</a></p>
+<p>部分属性与邻接条件共同定义可见输入。可固定掩码、属性种类和房间数，按缺失程度报告重构几何、已知输入保持及关系满足，分别记录补全和自由生成。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>MaskPLAN: Masked Generative Layout Planning from Partial Input</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>部分房间属性、邻接与掩码</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>补全后的布局</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Geometry; Input preservation; Relation adherence; Missingness sensitivity</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 采用相同遮挡和可见属性，按缺失程度报告重构几何、输入保持与关系满足。</p>
+<h2 id="contrastive-diffusion-guidance-for-spatial-inverse-problems">Contrastive Diffusion Guidance for Spatial Inverse Problems</h2>
+<p>首稿: 2025-09-30 · 发表／卷期: 2026</p>
+<p><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/895c0e207b1935768bf0187a48947fa5-Abstract-Conference.html">Paper</a> · <a href="https://github.com/coguide/coguide">Code</a> · <a href="https://coguide.github.io/">Project</a></p>
+<p>行走轨迹构成观测，平面恢复按轨迹覆盖与后验多样性评价。可固定前向过程和观测量，分别检查轨迹一致、未观测区域不确定性及样本几何，并比较代理似然的作用。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>Contrastive Diffusion Guidance for Spatial Inverse Problems</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>人员行走轨迹及观测条件</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>平面后验样本</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Trajectory consistency; Posterior diversity; Uncertainty; Geometry</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2025-09-30 · 发表／卷期: 2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 对齐观测覆盖，分别报告轨迹一致和后验变化，并检查采样布局的几何。</p>
+<h2 id="waffle-multimodal-floorplan-understanding-in-the-wild">WAFFLE: Multimodal Floorplan Understanding in the Wild</h2>
+<p>首稿: 2024-12-01 · 发表／卷期: 2025-02</p>
+<p><a href="https://openaccess.thecvf.com/content/WACV2025/html/Ganon_WAFFLE_Multimodal_Floorplan_Understanding_in_the_Wild_WACV_2025_paper.html">Paper</a> · <a href="https://github.com/TAU-VAILab/WAFFLE">Code</a> · <a href="https://tau-vailab.github.io/WAFFLE/">Project</a> · <a href="https://github.com/TAU-VAILab/WAFFLE#dataset">Data</a></p>
+<p>跨建筑类型的图像和自动整理文本分别记录来源。可按建筑身份及地区留出，联合检查理解、分割、图像生成、文字一致和几何拓扑；原图权利及数据版本分别管理。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>研究协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>WAFFLE: Multimodal Floorplan Understanding in the Wild</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>多类型平面图像及文本元数据</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>理解、分割及条件图像</td>
+</tr>
+<tr>
+<td>指标</td>
+<td>Semantic understanding; Segmentation; Text agreement; Geometry/topology</td>
+</tr>
+<tr>
+<td>版本日期</td>
+<td>首稿: 2024-12-01 · 发表／卷期: 2025-02</td>
+</tr>
+</tbody>
+</table>
+<p><strong>比较设计。</strong> 按建筑身份和地区留出，在风格迁移下测类型文字一致、几何有效与拓扑。</p></main></body></html>
