@@ -1,4 +1,17 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>平面生成如何进入性能设计：从搜索、数据筛选到独立验证</title><style>body{max-width:1080px;margin:32px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif;color:#202124}a{color:#0969da}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:8px;text-align:left}h2{border-bottom:1px solid #d8dee4;padding-bottom:8px}li{margin:8px 0}</style></head><body><nav><a href="../index.html">Awesome AI 建筑平面生成</a></nav><main><h1 id="平面生成如何进入性能设计从搜索数据筛选到独立验证">平面生成如何进入性能设计：从搜索、数据筛选到独立验证</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>平面生成如何进入性能设计：从搜索、数据筛选到独立验证</title><style>body{max-width:1080px;margin:32px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif;color:#202124}a{color:#0969da}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:8px;text-align:left}h2{border-bottom:1px solid #d8dee4;padding-bottom:8px}li{margin:8px 0}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+</style></head><body><nav><a href="../index.html">Awesome AI 建筑平面生成</a></nav><main><h1 id="平面生成如何进入性能设计从搜索数据筛选到独立验证">平面生成如何进入性能设计：从搜索、数据筛选到独立验证</h1>
 <p>性能导向平面设计至少包含三步：产生空间方案、转换为物理模型、评价并选择方案。生成图片更快、代理预测更准、最终方案更节能，分别需要不同证据。下文比较论文结果及其适用条件，并提出研究问题。</p>
 <h2 id="迭代优化与一步生成收益来自哪里">迭代优化与一步生成：收益来自哪里？</h2>
 <table>

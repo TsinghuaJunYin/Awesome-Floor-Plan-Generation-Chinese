@@ -1,4 +1,17 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research Insights</title><style>body{max-width:1080px;margin:32px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif;color:#202124}a{color:#0969da}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:8px;text-align:left}h2{border-bottom:1px solid #d8dee4;padding-bottom:8px}li{margin:8px 0}</style></head><body><main>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research Insights</title><style>body{max-width:1080px;margin:32px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif;color:#202124}a{color:#0969da}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:8px;text-align:left}h2{border-bottom:1px solid #d8dee4;padding-bottom:8px}li{margin:8px 0}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+</style></head><body><main>
 <span id="1-空间表示把生成控制落实到房间门与角点" hidden></span><span id="2-专业偏好与图像分布形成互补的优化信号" hidden></span><span id="3-几何到物理模型的转换连接生成与性能反馈" hidden></span><span id="4-学习预测与几何求解可以分阶段承担约束" hidden></span><span id="5-朝向等价关系决定多样性的统计对象" hidden></span><span id="6-专业接口让布局结构与行为评价逐层衔接" hidden></span><span id="7-可验证奖励把设计意图拆成可计算的约束" hidden></span><span id="8-任务书与缺陷级评价把生成结果接回居住需求" hidden></span><span id="9-条款检索通过可执行的几何规则参与生成" hidden></span><span id="10-性能标签可以通过数据筛选进入布局生成" hidden></span><span id="11-转换阶段的保持率让几何约束具有可追踪的作用范围" hidden></span><span id="12-冲突定位可以把语言需求转成有方向的设计修改" hidden></span><span id="13-空间划分表示与门连接共同组织可用的整屋拓扑" hidden></span><span id="14-可行方案集让性能改进与偏好选择各有可比较的对象" hidden></span><span id="15-评价器的训练来源决定了筛选信号的含义" hidden></span><span id="16-改造自由度为算法比较提供明确的设计边界" hidden></span><span id="17-输入覆盖率可以成为独立的生成实验轴" hidden></span><span id="18-确定性语法让数据量与输入信息量形成两条实验轴" hidden></span><span id="19-共享墙图把连通相交与采样成本变成可分解的目标" hidden></span><span id="20-硬规则与偏好权重可以共享候选集分别追踪作用" hidden></span>
 <h1 id="research-insights">Research Insights</h1>
 <h2 id="1-空间表示房间关系要传到门墙和通路">1. 空间表示：房间关系要传到门、墙和通路</h2>
@@ -20,7 +33,7 @@
 </ul>
 <h2 id="4-数据与条件输入信息量和训练量要分别比较">4. 数据与条件：输入信息量和训练量要分别比较</h2>
 <ul>
-<li><strong>更多输入未必改善每项指标。</strong> <a href="https://doi.org/10.1016/j.autcon.2026.107037">TextPLAN</a>的结构化提示实验中，60%输入的FID为5.39，100%为5.84；协议固定北向，512像素对应20米。应同时看条件兑现率、位置精度和图像分布，并记录训练时的掩码分布。</li>
+<li><strong>输入信息量的收益随指标变化。</strong> <a href="https://doi.org/10.1016/j.autcon.2026.107037">TextPLAN</a>的结构化提示实验中，60%输入的FID为5.39，100%为5.84；协议固定北向，512像素对应20米。应同时看条件兑现率、位置精度和图像分布，并记录训练时的掩码分布。</li>
 <li><strong>中间图本身携带监督。</strong> <a href="https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits">形状语法基准</a>在固定pix2pix和划分下比较五档训练量，约1000对后出现SSIM平台。墙门窗中间图提前给出了开口与分隔；两阶段比较应分别使用真值和预测中间图，并报告功能评价与级联错误。</li>
 <li><strong>多样性取决于等价关系。</strong> <a href="https://doi.org/10.1016/j.autcon.2017.03.017">平面形状聚类研究</a>在72个EPSAP平面上比较四种描述，并保留旋转和镜像差别。固定北向与允许对齐会得到不同分组，拓扑多样性、外轮廓变化和朝向性能应分别统计。</li>
 </ul>

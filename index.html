@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Awesome AI 建筑平面生成</title><style>body{max-width:1080px;margin:32px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif;color:#202124}a{color:#0969da}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:8px;text-align:left}h2{border-bottom:1px solid #d8dee4;padding-bottom:8px}li{margin:8px 0}
+:root{--paper-accent:#167c72}body{max-width:1120px;margin:32px auto;padding:0 22px;background:#f5f7fb;font:16px/1.75 system-ui,sans-serif;color:#233047}main{background:#fff;border:1px solid #e3e8f0;border-radius:18px;padding:36px 44px;box-shadow:0 8px 36px #23304708}h1{font-size:34px;line-height:1.3;letter-spacing:-.8px;color:#17263c}h2{margin-top:42px;border-bottom:1px solid #e1e7ef;padding-bottom:10px;color:#24364d}a{color:var(--paper-accent);text-decoration-thickness:1px;text-underline-offset:3px}.paper-figure{margin:26px auto 38px;padding:22px;background:#fff;border:1px solid #e0e6ee;border-radius:14px;box-shadow:0 5px 18px #23304706}.paper-hero{border-top:4px solid var(--paper-accent);background:linear-gradient(180deg,#f9fbff,#fff)}.figure-image{margin:0;text-align:center}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;margin:0 auto;object-fit:contain}.figure-caption{margin:18px 0 7px;font-size:15px;line-height:1.8}.figure-caption strong{color:var(--paper-accent)}.figure-credit{margin:0;color:#64748b;font-size:12px;line-height:1.7}.paper-gallery-intro{color:#64748b;font-size:15px}@media(max-width:680px){body{padding:0 10px;margin:12px auto}main{padding:22px 18px;border-radius:12px}h1{font-size:28px}.paper-figure{padding:12px}.figure-image img{max-height:440px}.figure-caption{font-size:14px}}
+</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+</style></head><body><main><h1 id="awesome-ai-建筑平面生成">Awesome AI 建筑平面生成</h1>
+<p><strong>Floorplan Generation · Papers · Code · Datasets · Insights</strong></p>
+<p>平面生成连接空间关系、几何建模和设计反馈。约束搜索、图生成、矢量扩散与语言交互扩展了输入和修改方式，门墙连接、尺寸与性能决定方案的使用条件。</p>
+<p><a href="index.html">网页阅读</a> · <a href="docs/insights.html">研究洞见</a> · <a href="docs/research-brief.html">专题综述</a> · <a href="docs/evidence.html">论文详解</a> · <a href="data/papers.csv">CSV</a> · <a href="data/papers.json">JSON</a></p>
+<figure class="paper-figure paper-hero"><p class="figure-image"><a href="assets/figures/university-research-diffusion-2026-fig-02.png"><img alt="两阶段扩散与面积约束" decoding="async" height="2433" loading="eager" src="assets/figures/university-research-diffusion-2026-fig-02.png" width="2763"/></a></p>
+<p class="figure-caption"><strong>两阶段扩散与面积约束。</strong> 先生成交通骨架，再补充功能空间；统计网络把功能区面积比例接入生成约束。</p>
+<p class="figure-credit">图2 · Zimo Chen et al. · <a href="https://www.mdpi.com/2075-5309/16/12/2348">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<div class="resource-navigation"><p><strong>研究资源：</strong> <a href="docs/benchmarks.md">数据与指标</a> · <a href="docs/software.md">作者代码与实现</a> · <a href="docs/by-source.md">来源索引</a></p>
+</div>
+<h2 id="contents--目录">Contents · 目录</h2>
+<ul>
+<li><a href="#最新进展">最新进展</a></li>
+<li><a href="#research-insights">Research Insights</a></li>
+<li><a href="#papers--按公开时间倒序">论文：按方向分类、按公开时间倒序</a></li>
+<li><a href="#综述">综述</a></li>
+<li><a href="#约束求解与先例设计">约束求解与先例设计</a></li>
+<li><a href="#图与对抗生成">图与对抗生成</a></li>
+<li><a href="#扩散与矢量生成">扩散与矢量生成</a></li>
+<li><a href="#语言与交互设计">语言与交互设计</a></li>
+<li><a href="#性能驱动设计">性能驱动设计</a></li>
+<li><a href="#数据与评价">数据与评价</a></li>
+<li><a href="#来源索引">来源索引</a></li>
+<li><a href="#数据集与评价">数据集与评价</a></li>
+<li>
+<p><a href="#代码模型与数据">代码、模型与数据</a></p>
+</li>
+<li>
+<p><a href="#经典与基础">经典与基础</a></p>
+</li>
+</ul>
+<h2 id="最新进展">最新进展</h2><ul>
+<li><strong>2026-12-13：</strong> 增补4张有来源及许可标注的论文原图，连接方法、结果与评价解读。</li>
+</ul>
+<ul>
+<li>
+<p><strong>2026-12-11：</strong> 补充24项研究协议，串联图要求、数值约束、先例适应和房间家具联合编辑；输入信息、采样预算与几何落地结果分别组织比较。</p>
+</li>
+<li>
+<p><strong>2026-12-11：</strong> 更新15项研究的层级条件、矢量码本、健康导向空间奖励和性能设计设置；补充发表日期、评价单位与分阶段输出，衔接方法比较。</p>
+</li>
+<li>
+<p><strong>2026-12-10：</strong> 纳入ComplyScan层级规则反馈、形状语法/pix2pix受控基准、VALGEN利益相关方价值映射、RoomAgent墙类别生成及单阶段Graph Beta Diffusion；新增五组协议，对齐数据划分、结构指标、专家评审与选案阶段。</p>
+</li>
+<li>
+<p><strong>2026-12-10：</strong> 新增五篇研究，涵盖图规则、停滞触发搜索、体育馆生成评价和功能／气候感知改造；补充六组协议，核清TextPLAN首次上线日期及条件成功率阈值。</p>
+</li>
+<li>
+<p><strong>2026-12-10：</strong> 新增六项研究，覆盖MIP冲突回溯、模块化多性能设计、K-D树生成、走廊楼层搜索、气泡图规划与无障碍开口生成，补充对应协议与HomeWorld作者资源。</p>
+</li>
+<li>
+<p><strong>2026-12-10：</strong> 纳入<a href="https://ieeexplore.ieee.org/document/11582704/">C²Plan投影</a>、<a href="https://doi.org/10.1080/17452007.2026.2651208">GAN–GAT/Revit</a>、<a href="https://doi.org/10.1016/j.foar.2026.07.013">开放式连续场</a>与<a href="https://doi.org/10.1080/13467581.2026.2686914">隐私生成</a>，补充转换分阶段比较及隐私数据入口。</p>
+</li>
+<li>
+<p><strong>2026-12-10 · 专题更新：</strong> <a href="https://link.springer.com/article/10.1007/s44163-026-02481-9">LayoutGen</a>连接规则检索与确定性几何反馈；<a href="https://www.mdpi.com/2075-5309/16/13/2502">PlanFinder评价</a>按具体住宅单元追踪筛选与建筑条件。经典入口覆盖数据、图约束、墙图和矢量去噪。</p>
+</li>
+<li>
+<p><strong>2026-12-10 · 文献更新：</strong> <a href="https://arxiv.org/abs/2609.36064">FLOORA</a>连接专用语法、建筑师偏好与可验证奖励；<a href="https://arxiv.org/abs/2612.05197">CoPlan</a>将需求保留和条件经验接入交互修订。高校科研建筑的<a href="https://www.mdpi.com/2075-5309/16/12/2348">条件扩散研究</a>补充交通分阶段与面积控制。</p>
+</li>
+<li>
+<p>[2026.12] <strong>HouseBench</strong> — <a href="https://arxiv.org/abs/2612.01873">HouseBench: Would You Live in a Generated Floor Plan?</a> · <em>arXiv</em> <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Dataset</a> <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Code</a>
+  用隐藏参考的任务书、确定性拓扑几何检查和缺陷级评审比较 32 个模型。</p>
+</li>
+<li>
+<p>[2026.12] <strong>AURA</strong> — <a href="https://doi.org/10.1016/j.buildenv.2026.115387">AURA: Automated universal floor plan replication for airflow and thermal analysis</a> · <em>Building and Environment</em> <a href="https://data.mendeley.com/datasets/3hx2jr44jb/1">Dataset</a> <a href="https://github.com/juliet29/p1gen">Code</a>
+  svg2plan修复早期SVG草图的空间几何，plan2eplus据此构建带Airflow Network的EnergyPlus模型，支持布局与通风热性能比较。</p>
+</li>
+<li>
+<p>[2026.12] <a href="https://doi.org/10.1016/j.buildenv.2026.115357">Multi-objective generative design of floor plans and windows for energy use, thermal comfort, and daylight performance in a Seoul apartment unit</a> · <em>Building and Environment</em> 
+  联合优化平面和窗，以 EnergyPlus 评估能耗、热舒适与采光目标。</p>
+</li>
+</ul>
+<h2 id="research-insights">Research Insights</h2>
+<h3 id="1-空间表示房间关系要传到门墙和通路">1. 空间表示：房间关系要传到门、墙和通路</h3>
+<ul>
+<li><strong>从关系图到可用平面。</strong> <a href="https://doi.org/10.1145/3386569.3392391">Graph2Plan</a>把房间图与建筑边界联合建模，<a href="https://openaccess.thecvf.com/content/CVPR2023/html/Shabani_HouseDiffusion_Vector_Floorplan_Generation_via_a_Diffusion_Model_With_Discrete_CVPR_2023_paper.html">HouseDiffusion</a>联合生成房间与门的角点，<a href="https://doi.org/10.1007/978-3-032-37335-9_3">HomeWorld</a>则将空间划分和门窗附件分开生成。比较这些表示，关键是房间邻接能否落实为门连接、净空和整屋可达性；局部编辑后仍需复查全局通路。</li>
+<li><strong>连通与平面嵌入各有代价。</strong> <a href="https://www.researchgate.net/publication/409416620_Single-Stage_Graph-Based_Floorplan_Generation">Graph Beta Diffusion</a>的5M参数模型断连率为9.5%，同表GSDiff为18.2%；交叉边样本率却为36.6%与2.3%。在1000步采样下，两者耗时13.25与12.65秒/样本。应同时报告连通、交叉、房间围合及修复后结果，保留采样和修复成本。</li>
+<li><strong>约束需要跨表示保持。</strong> <a href="https://ieeexplore.ieee.org/document/11582704/">C²Plan</a>在去噪中投影边界与面积约束；矢量布局转Revit、连续场转图纸时，还要追踪面积、开口和通行的变化。生成输出、转换结果和修复结果应成对保存。</li>
+</ul>
+
+<h3 id="2-规则与求解把违反条件变成具体修改">2. 规则与求解：把违反条件变成具体修改</h3>
+<ul>
+<li><strong>分清学习、求解与反馈的职责。</strong> <a href="https://doi.org/10.1016/j.autcon.2023.104962">Neural-Guided Layout</a>用网络预测拓扑和几何，再通过优化完成正交绘图；<a href="https://aclanthology.org/2026.findings-acl.1326/">Floor-Plan-RLVR</a>将连通、尺寸和面积写入可验证奖励；<a href="https://link.springer.com/article/10.1007/s44163-026-02481-9">LayoutGen</a>检索先例与规则，再用确定性检查修订SVG。共同的比较对象是各项满足率、全部约束同时满足率和首次可行时间。<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/university-research-diffusion-2026-fig-05.png"><img alt="用误差分布观察分阶段生成" decoding="async" height="1994" loading="lazy" src="assets/figures/university-research-diffusion-2026-fig-05.png" width="3191"/></a></p>
+<p class="figure-caption"><strong>用误差分布观察分阶段生成。</strong> 高校科研建筑条件扩散研究并列单阶段与两阶段模型的面积比例误差分布。横轴保留误差百分比，纵轴保留图像占比，可结合功能区条件与采样设置解释分布变化。</p>
+<p class="figure-credit">图5 · Zimo Chen et al. · <a href="https://www.mdpi.com/2075-5309/16/12/2348">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><strong>冲突反馈应指出改什么。</strong> <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130">七智能体与MIP</a>通过最小不可行子集回溯需求，<a href="https://web.ist.utl.pt/antonio.menezes.leitao/ADA/documents/publications_docs/2026_RegulatedCreativity.pdf">ComplyScan</a>返回元素级规则反馈。每次修改保留触发条款、受影响空间和原要求保持率，才能比较求解器、代理与人工修改的实际作用。</li>
+</ul>
+<h3 id="3-偏好与评价器评分提高要说明提高了什么">3. 偏好与评价器：评分提高要说明提高了什么</h3>
+<ul>
+<li><strong>专业功能与图像分布可能向不同方向变化。</strong> <a href="https://aclanthology.org/2025.acl-long.331/">FloorPlan-LLaMa</a>的类别条件实验中，RLHF后FID由15.92变为16.72，功能评分由6.27升至7.18。几何检查、奖励分数和建筑师盲评应在同一候选集上分别报告。<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/floorplan-llama-fig-01.png"><img alt="FloorPlan-LLaMa：生成、偏好评分与建筑师反馈" decoding="async" height="462" loading="lazy" src="assets/figures/floorplan-llama-fig-01.png" width="756"/></a></p><p class="figure-caption"><strong>FloorPlan-LLaMa：生成、偏好评分与建筑师反馈。</strong> VQ-VAE将平面图编码为离散token，FloorPlan-LLaMa学习条件序列生成；FloorPlan-MPS连接图面、提示与专业评价维度，并通过RLHF将建筑师反馈接入生成训练。推理部分并列展示反馈对齐前后的生成与建筑合理性评价。</p><p class="figure-credit">图1 · Jun Yin et al. · <a href="https://aclanthology.org/2025.acl-long.331/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></figure><figure class="paper-figure"><p class="figure-image"><a href="assets/figures/university-research-diffusion-2026-fig-09.png"><img alt="按专业子指标阅读方案差异" decoding="async" height="922" loading="lazy" src="assets/figures/university-research-diffusion-2026-fig-09.png" width="2961"/></a></p>
+<p class="figure-caption"><strong>按专业子指标阅读方案差异。</strong> 真实组与AI组在空间组织、功能空间形态、创新与启发三个面板中逐项比较。图中保留均值、误差线和检验标注，便于把总体评价连接到具体设计条件。</p>
+<p class="figure-credit">图9 · Zimo Chen et al. · <a href="https://www.mdpi.com/2075-5309/16/12/2348">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><strong>筛选信号受标签来源影响。</strong> <a href="https://doi.org/10.1080/13467581.2026.2686914">视觉隐私生成</a>用AHP权重与入口视域筛选训练样本；<a href="https://doi.org/10.1007/s44223-026-00114-w">体育馆评价器</a>以建成先例和存在功能缺陷的生成图构造类别。独立项目测试和来源均衡的缺陷样本，有助于分清性能学习与来源识别。</li>
+<li><strong>可行性与偏好排序分开处理。</strong> <a href="https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/">VALGEN</a>将七项几何性能映射到利益相关方权重。<a href="https://doi.org/10.1108/ECAM-06-2026-1251">走廊型公寓研究</a>的1400平方米案例中，户型组合目标改变带来A2与A3的优选切换。先保留可行候选，再扫描权重，才能解释选案变化来自设计改进还是目标调整。</li>
+</ul>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/university-research-diffusion-2026-fig-08.png"><img alt="用专业维度比较真实与生成方案" decoding="async" height="1233" loading="lazy" src="assets/figures/university-research-diffusion-2026-fig-08.png" width="2957"/></a></p>
+<p class="figure-caption"><strong>用专业维度比较真实与生成方案。</strong> 箱线图分别呈现空间组织、功能空间形态、设计启发与总体评分；分布和评价维度共同支持方案比较。</p>
+<p class="figure-credit">图8 · Zimo Chen et al. · <a href="https://www.mdpi.com/2075-5309/16/12/2348">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<h3 id="4-数据与条件输入信息量和训练量要分别比较">4. 数据与条件：输入信息量和训练量要分别比较</h3>
+<ul>
+<li><strong>输入信息量的收益随指标变化。</strong> <a href="https://doi.org/10.1016/j.autcon.2026.107037">TextPLAN</a>的结构化提示实验中，60%输入的FID为5.39，100%为5.84；协议固定北向，512像素对应20米。应同时看条件兑现率、位置精度和图像分布，并记录训练时的掩码分布。
+</li>
+<li><strong>中间图本身携带监督。</strong> <a href="https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits">形状语法基准</a>在固定pix2pix和划分下比较五档训练量，约1000对后出现SSIM平台。墙门窗中间图提前给出了开口与分隔；两阶段比较应分别使用真值和预测中间图，并报告功能评价与级联错误。</li>
+<li><strong>多样性取决于等价关系。</strong> <a href="https://doi.org/10.1016/j.autcon.2017.03.017">平面形状聚类研究</a>在72个EPSAP平面上比较四种描述，并保留旋转和镜像差别。固定北向与允许对齐会得到不同分组，拓扑多样性、外轮廓变化和朝向性能应分别统计。</li>
+</ul>
+
+<h3 id="5-性能驱动把布局变化追踪到结构行为与模拟">5. 性能驱动：把布局变化追踪到结构、行为与模拟</h3>
+<ul>
+<li><strong>先检查转换，再解释物理收益。</strong> <a href="https://doi.org/10.1016/j.buildenv.2026.115387">AURA</a>在三个公寓案例中，经svg2plan修复几何、plan2eplus生成含Airflow Network的EnergyPlus模型。布局、热区和开口映射应逐层核对，天气、材料与时程保持一致。<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/engineering-semantic-cad-bim-fig-01.png"><img alt="用共同中间层连接生成与CAD/BIM" decoding="async" height="3234" loading="lazy" src="assets/figures/engineering-semantic-cad-bim-fig-01.png" width="3191"/></a></p>
+<p class="figure-caption"><strong>用共同中间层连接生成与CAD/BIM。</strong> 工程语义框架把语义栅格、关系图与矢量多边形三类输入汇入共同JSON，再分别映射CAD与BIM。转换质量、耗时和人机效率比较位于同一流程中，可按阶段核对输出。</p>
+<p class="figure-credit">图1 · Yujia Xie et al. · <a href="https://www.mdpi.com/2075-5309/16/17/3422">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><strong>不同专业接口需要不同输出。</strong> <a href="https://doi.org/10.1016/j.autcon.2026.107189">RC-GNN</a>从房间邻接生成初步剪力墙，办公ABM引入人员行为；<a href="https://doi.org/10.1016/j.enbuild.2026.117818">模块化多性能流程</a>还联合布局、窗尺寸和围护材料。应区分布局单独变化与联合调参的收益，保留结构响应、交通行为和各物理目标的独立结果。</li>
+</ul>
+<h3 id="6-任务与编辑用共同需求和允许改动范围验收">6. 任务与编辑：用共同需求和允许改动范围验收</h3>
+<ul>
+<li><strong>统一任务书，检查具体缺陷。</strong> <a href="https://arxiv.org/abs/2612.01873">HouseBench</a>把300个住宅组织为隐藏参考平面的任务书，结合几何拓扑检查与缺陷级评审，覆盖需求、房间、功能组织、交通和采光通风。缺陷位置与建筑师复核应保留下来，便于形成局部编辑指令。<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/planfinder-polish-evaluation-2026-fig-05.png"><img alt="把结构构件映射到工具可读的输入" decoding="async" height="1472" loading="lazy" src="assets/figures/planfinder-polish-evaluation-2026-fig-05.png" width="3930"/></a></p>
+<p class="figure-caption"><strong>把结构构件映射到工具可读的输入。</strong> PlanFinder评价研究展示Revit输入墙参照线的调整：红线标记墙线走向，结构凸出部位在输入表达中得到明确处理。比较生成方案时，可同时保留原始构件与实际送入工具的几何。</p>
+<p class="figure-credit">图5 · Jan Szot et al. · <a href="https://www.mdpi.com/2075-5309/16/13/2502">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><strong>改造自由度决定比较难度。</strong> <a href="https://doi.org/10.1093/jcde/qwag024">教育楼PPO重排</a>在25个既有房间中重新分配功能；允许移动边界或局部拆改的任务具有更大的设计空间。比较时明确允许的动作，并分别报告房间中心距离、门路径距离、人员总行程和实际修改量。</li>
+</ul>
+<span hidden="" id="1-空间表示把生成控制落实到房间门与角点"></span><span hidden="" id="10-性能标签可以通过数据筛选进入布局生成"></span><span hidden="" id="11-转换阶段的保持率让几何约束具有可追踪的作用范围"></span><span hidden="" id="12-冲突定位可以把语言需求转成有方向的设计修改"></span><span hidden="" id="13-空间划分表示与门连接共同组织可用的整屋拓扑"></span><span hidden="" id="14-可行方案集让性能改进与偏好选择各有可比较的对象"></span><span hidden="" id="15-评价器的训练来源决定了筛选信号的含义"></span><span hidden="" id="16-改造自由度为算法比较提供明确的设计边界"></span><span hidden="" id="17-输入覆盖率可以成为独立的生成实验轴"></span><span hidden="" id="18-确定性语法让数据量与输入信息量形成两条实验轴"></span><span hidden="" id="19-共享墙图把连通相交与采样成本变成可分解的目标"></span><span hidden="" id="2-专业偏好与图像分布形成互补的优化信号"></span><span hidden="" id="20-硬规则与偏好权重可以共享候选集分别追踪作用"></span><span hidden="" id="3-几何到物理模型的转换连接生成与性能反馈"></span><span hidden="" id="4-学习预测与几何求解可以分阶段承担约束"></span><span hidden="" id="5-朝向等价关系决定多样性的统计对象"></span><span hidden="" id="6-专业接口让布局结构与行为评价逐层衔接"></span><span hidden="" id="7-可验证奖励把设计意图拆成可计算的约束"></span><span hidden="" id="8-任务书与缺陷级评价把生成结果接回居住需求"></span><span hidden="" id="9-条款检索通过可执行的几何规则参与生成"></span>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/planfinder-polish-evaluation-2026-fig-02.png"><img alt="用同一批参考住宅确定比较对象" decoding="async" height="3784" loading="lazy" src="assets/figures/planfinder-polish-evaluation-2026-fig-02.png" width="4135"/></a></p>
+<p class="figure-caption"><strong>用同一批参考住宅确定比较对象。</strong> PlanFinder研究把九个参考住宅按面积与户型并列，图内保留各单元标识、尺寸和构件。统一任务书时，可据此核对外轮廓、入口、窗与固定设施等输入条件。</p>
+<p class="figure-credit">图2 · Jan Szot et al. · <a href="https://www.mdpi.com/2075-5309/16/13/2502">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<h2 id="数据集与评价">数据集与评价</h2>
+<h2 id="数据集与评价资源">数据集与评价资源</h2>
+<table>
+<thead>
+<tr>
+<th>资源</th>
+<th>核心用途</th>
+<th>原始入口</th>
+<th>比较时应核查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RPLAN</td>
+<td>数据驱动住宅平面生成，约 80k 平面</td>
+<td><a href="https://doi.org/10.1145/3355089.3356556">原始论文</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwteilXzURRKDI5QopWCyOGkeb_CFFbRwtQ0SOPhEg0KGSfw/viewform">作者数据申请</a></td>
+<td>来源与区域、重复户型、门与房间标注、训练测试划分</td>
+</tr>
+<tr>
+<td>Tell2Design</td>
+<td>语言条件平面生成</td>
+<td><a href="https://aclanthology.org/2023.acl-long.820/">ACL 2023</a></td>
+<td>指令是否模板化、与 RPLAN 的样本重合、语言条件信息量</td>
+</tr>
+<tr>
+<td>MSD</td>
+<td>建筑综合体与复杂整层平面</td>
+<td><a href="https://doi.org/10.1007/978-3-031-73636-0_4">ECCV 2024</a> · <a href="https://github.com/caspervanengelenburg/msd">Code</a> · <a href="https://www.kaggle.com/datasets/caspervanengelenburg/modified-swiss-dwellings">Dataset</a></td>
+<td>房间数、整层结构、复杂度分层，不能与小户型得分直接混排</td>
+</tr>
+<tr>
+<td>HouseBench / PlanGrader</td>
+<td>隐藏参考任务书与缺陷级合理性评价</td>
+<td><a href="https://arxiv.org/abs/2612.01873">2026 预印本</a> · <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">评价器与示例任务</a></td>
+<td>中国住宅习惯为主；阈值和 MLLM 版本需固定；不包含能耗评测</td>
+</tr>
+<tr>
+<td>RenoLayout Benchmark</td>
+<td>既有住宅改造与家具布置，200 个案例</td>
+<td><a href="https://arxiv.org/abs/2610.21366">2026 预印本</a></td>
+<td>不可变结构、改造范围、执行几何和局部编辑保持率</td>
+</tr>
+<tr>
+<td>MLSTRUCT-FP</td>
+<td>多户整层图纸、墙/楼板标注与解析基线</td>
+<td><a href="https://doi.org/10.1016/j.autcon.2023.105132">AutCon 2023</a> · <a href="https://github.com/MLSTRUCT/MLStructFP">Data</a></td>
+<td>既有图纸恢复与新布局生成分开；先对齐房间和开口等语义</td>
+</tr>
+<tr>
+<td>CubiCasa5k-ScanShift</td>
+<td>同布局不同描绘的配对诊断</td>
+<td><a href="https://doi.org/10.1016/j.autcon.2026.107193">AutCon 2026</a> · <a href="https://github.com/andreacar/floorplan-detection-scan-robustness">Code</a> · <a href="https://doi.org/10.5281/zenodo.18890484">Data</a></td>
+<td>目标区与背景分别扰动；报告严格定位与拓扑，源码和派生资产许可分开</td>
+</tr>
+</tbody>
+</table>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/university-research-diffusion-2026-fig-01.png"><img alt="从建筑图纸到生成条件" decoding="async" height="1328" loading="lazy" src="assets/figures/university-research-diffusion-2026-fig-01.png" width="2991"/></a></p>
+<p class="figure-caption"><strong>从建筑图纸到生成条件。</strong> 平面图经功能区标注、增强与尺度转换，形成边界、几何比例和功能面积等条件。</p>
+<p class="figure-credit">图1 · Zimo Chen et al. · <a href="https://www.mdpi.com/2075-5309/16/12/2348">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<p>数据复用以各作者发布的许可、版本和训练测试划分为准。</p>
+<h2 id="指标分别回答什么问题">指标分别回答什么问题</h2>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>适用指标或检查</th>
+<th>不能由此直接推断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输出格式</td>
+<td>解析成功率、闭合多边形比例、无效 token 比例</td>
+<td>建筑合理性</td>
+</tr>
+<tr>
+<td>几何合法性</td>
+<td>重叠/越界面积、缝隙、最小净宽、尺寸与面积误差</td>
+<td>功能布局合理性</td>
+</tr>
+<tr>
+<td>拓扑与交通</td>
+<td>门可达图、入口至全部必要房间的连通率、禁止穿越要求</td>
+<td>真实疏散合规，除非相应规则也被明确实现</td>
+</tr>
+<tr>
+<td>条件满足</td>
+<td>房间数、类型、面积、朝向、邻接与编辑要求分别的命中率</td>
+<td>未指定条件的性能</td>
+</tr>
+<tr>
+<td>视觉与分布</td>
+<td>FID、SSIM、IoU；须固定渲染与样本数</td>
+<td>规范符合性或可居住性</td>
+</tr>
+<tr>
+<td>多样性</td>
+<td>固定条件下的图、位置、形状分布；Diversity Score</td>
+<td>无条件采样的多样性可替代条件多样性</td>
+</tr>
+<tr>
+<td>专业偏好</td>
+<td>盲评胜率、评价者一致性、分组差异</td>
+<td>未覆盖地区和群体的偏好</td>
+</tr>
+<tr>
+<td>能耗/采光</td>
+<td>明确气象、材料、使用时程及计算设置后的物理指标</td>
+<td>图像外观或文字评价可以代替物理模拟</td>
+</tr>
+</tbody>
+</table>
+<p>这一分层对应 <a href="https://doi.org/10.3390/buildings15101674">RFP-A</a>、<a href="https://aclanthology.org/2026.findings-acl.1326/">RLVR</a>、<a href="https://doi.org/10.14428/esann/2026.es2026-75">Boundary-Constrained Diffusion</a>与 <a href="https://arxiv.org/abs/2612.01873">HouseBench</a>各自讨论的评价盲区。</p>
+<h2 id="建议比较协议">建议比较协议</h2>
+<p>固定输入信息、数据划分、坐标单位、房间类别与推理预算。原始输出和经过修复、筛选的输出分别报告；计入失败样本及多次采样次数。局部编辑至少同时报告目标修改成功率和非目标区域保持率。多层或复杂整层任务按规模分层，避免总体均值掩盖高复杂度失败。</p>
+<h2 id="跨任务比较条件">跨任务比较条件</h2>
+<p><a href="https://proceedings.mlr.press/v306/rodionov26a.html">FloorplanQA（ICML 2026）</a>用于诊断结构化空间理解；<a href="https://neurips.cc/virtual/2026/poster/152710">PISF / LayoutBridge（NeurIPS 2026）</a>扩展至公共空间与复杂走廊。<a href="https://github.com/SizheHu/GSDiff">GSDiff 作者说明</a>中的拓扑条件和边界条件交集子集分别为 757 和 378 个样本，各重复 5 次。比较前须核对数据划分，不能因为同用 RPLAN 就默认测试条件一致。</p>
+<p><a href="docs/evidence.html">关键实验与证据</a>给出输入信息、相似度/合理性分歧、代理评价、开口处理和工具预算的具体例子。</p>
+<h2 id="代码模型与数据">代码、模型与数据</h2>
+<p>代码、模型与数据按公开时间排列。</p>
+<h2 id="housebench-would-you-live-in-a-generated-floor-plan">HouseBench: Would You Live in a Generated Floor Plan?</h2>
+<p><a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Dataset</a> · <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Code</a></p>
+<p>提供评价器和示例任务格式；完整PlanExam的发布范围见作者仓库。</p>
+<h2 id="aura-automated-universal-floor-plan-replication-for-airflow-and-thermal-analysis">AURA: Automated universal floor plan replication for airflow and thermal analysis</h2>
+<p><a href="https://data.mendeley.com/datasets/3hx2jr44jb/1">Dataset</a> · <a href="https://github.com/juliet29/p1gen">Code</a></p>
+<p>作者案例流程提供模型生成、敏感性分析与绘图代码，调用svg2plan和plan2eplus。</p>
+<p>作者发布的三平面案例、天气和EnergyPlus 22.2模型；CC BY 4.0。</p>
+<h2 id="masked-irregular-layout-planning-from-partial-input-with-fused-modalities">Masked irregular layout planning from partial input with fused modalities</h2>
+<p><a href="https://github.com/HangZhangZ/MaskLayout">Code</a></p>
+<h2 id="text-conditioned-irregular-floorplan-generation-via-composable-inpainting-diffusion">Text-conditioned irregular floorplan generation via composable inpainting diffusion</h2>
+<p><a href="https://github.com/HangZhangZ/TextPLAN">Code</a></p>
+<h2 id="generative-floor-plan-design-with-llms-via-reinforcement-learning-with-verifiable-rewards">Generative Floor Plan Design with LLMs via Reinforcement Learning with Verifiable Rewards</h2>
+<p><a href="https://github.com/ludolara/floor-plan-rlvr">Code</a></p>
+<h2 id="what-a-comfortable-world-ergonomic-principles-guided-apartment-layout-generation">What a Comfortable World: Ergonomic Principles Guided Apartment Layout Generation</h2>
+<p><a href="https://comfortableworld.github.io/">Project</a> · <a href="https://github.com/Musialski-Research-Group/WhatAComfortableWorld">Code</a></p>
+<p>训练、预处理、评估和生成脚本可见；GPL-2.0许可文件</p>
+<h2 id="unified-vector-floorplan-generation-via-markup-representation">Unified Vector Floorplan Generation via Markup Representation</h2>
+<p><a href="https://mapooon.github.io/FMLPage/">Project</a></p>
+<h2 id="floorplan-generation-by-alternating-geometry-and-semantics-optimization">Floorplan Generation by Alternating Geometry and Semantics Optimization</h2>
+<p><a href="https://wutomwu.github.io/publications/2026-FloorplanGSO/paper.pdf">Project</a></p>
+<h2 id="tokenization-allows-multimodal-large-language-models-to-understand-generate-and-edit-architectural-floor-plans">Tokenization Allows Multimodal Large Language Models to Understand, Generate and Edit Architectural Floor Plans</h2>
+<p><a href="https://housemind.github.io/">Project</a> · <a href="https://cloud.tsinghua.edu.cn/f/7cbe9e7039f843e78236/">Dataset</a></p>
+<p>作者项目关联的测试数据分享入口；</p>
+<h2 id="why-floor-plan-object-detection-breaks-under-real-scans-a-controlled-study-of-robustness-limits">Why floor plan object detection breaks under real scans: a controlled study of robustness limits</h2>
+<p><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6378246">Preprint</a> · <a href="https://doi.org/10.5281/zenodo.18890484">Dataset</a> · <a href="https://github.com/andreacar/floorplan-detection-scan-robustness">Code</a></p>
+<p>提供数据加载、评价与诊断脚本；源码MIT，数据派生资产另受非商业条款约束。精确检查点的可得性以作者Releases为准。</p>
+<p>作者仓库关联的CubiCasa5k-ScanShift版本DOI；数据许可CC BY-NC 4.0。</p>
+<h2 id="tlcplan-a-twolevel-codebook-based-network-for-endtoend-vector-floorplan-generation">TLC‐Plan: A Two‐Level Codebook Based Network for End‐to‐End Vector Floorplan Generation</h2>
+<p><a href="https://github.com/w695874/TLC-PLAN">Code</a></p>
+<h2 id="climate-adaptive-building-design-through-explainable-ai-3d-spatial-layout-automation-and-evolutionary-optimization-across-climate-zones">Climate-adaptive building design through explainable AI: 3D spatial layout automation and evolutionary optimization across climate zones</h2>
+<p><a href="https://www.cribelab.org/publications/climate-adaptive-building-design-through-explainable-ai-3d-spatial-layout-automation-and-evolutionary-optimization-across-climate-zones">Project</a></p>
+<h2 id="cg-floor-centroid-guided-diffusion-for-large-scale-floorplan-generation">CG-Floor: Centroid-Guided Diffusion for Large-Scale Floorplan Generation</h2>
+<p><a href="https://cic.tju.edu.cn/faculty/likun/projects/CG-Floor/index.html">Project</a> · <a href="https://github.com/franklhj/CG-Floor">Code</a></p>
+<p>训练、推理与二维转三维代码已可见；</p>
+<h2 id="layoutbridge-anisotropic-brownian-bridges-for-public-indoor-floorplan-generation">LayoutBridge: Anisotropic Brownian Bridges for Public Indoor Floorplan Generation</h2>
+<p><a href="https://github.com/lalalalaxxx/LayoutBridge">Code</a></p>
+<p>作者实现包含模型、运行与评价目录。</p>
+<h2 id="floorplansbs-synthesizing-vector-floorplans-by-patch-based-floorplan-segmentation">FloorplanSBS: Synthesizing Vector Floorplans by Patch-Based Floorplan Segmentation</h2>
+<p><a href="https://wutomwu.github.io/publications/2025-FloorplanSBS/paper.pdf">Project</a></p>
+<h2 id="eliminating-rasterization-direct-vector-floor-plan-generation-with-diffplanner">Eliminating Rasterization: Direct Vector Floor Plan Generation With DiffPlanner</h2>
+<p><a href="https://github.com/shidong-wang/DiffPlanner">Code</a></p>
+<h2 id="contrastive-diffusion-guidance-for-spatial-inverse-problems">Contrastive Diffusion Guidance for Spatial Inverse Problems</h2>
+<p><a href="https://coguide.github.io/">Project</a> · <a href="https://github.com/coguide/coguide">Code</a></p>
+<p>作者项目关联的CoGuide代码仓库。</p>
+<h2 id="floorplanqa-a-benchmark-for-spatial-reasoning-in-llms-using-structured-representations">FloorplanQA: A Benchmark for Spatial Reasoning in LLMs using Structured Representations</h2>
+<p><a href="https://github.com/OldDeLorean/FloorplanQA">Code</a></p>
+<h2 id="generative-ai-in-architectural-design-application-data-and-evaluation-methods">Generative AI in architectural design: Application, data, and evaluation methods</h2>
+<p><a href="https://yonsei.elsevierpure.com/en/publications/generative-ai-in-architectural-design-application-data-and-evalua/">Project</a></p>
+<h2 id="generative-design-for-complex-floorplans-in-high-rise-residential-buildings-a-monte-carlo-tree-search-based-self-organizing-multi-agent-system-mcts-mas-solution">Generative design for complex floorplans in high-rise residential buildings: A Monte Carlo tree search-based self-organizing multi-agent system (MCTS-MAS) solution</h2>
+<p><a href="https://hub.hku.hk/handle/10722/382577">Project</a></p>
+<h2 id="waffle-multimodal-floorplan-understanding-in-the-wild">WAFFLE: Multimodal Floorplan Understanding in the Wild</h2>
+<p><a href="https://tau-vailab.github.io/WAFFLE/">Project</a> · <a href="https://github.com/TAU-VAILab/WAFFLE#dataset">Dataset</a> · <a href="https://github.com/TAU-VAILab/WAFFLE">Code</a></p>
+<p>作者仓库提供数据整理、模型微调、推理工具及生成与分割模型入口。</p>
+<p>作者数据入口包含图像、可用SVG、OCR和图例元数据；图像权利按各原始来源核对。</p>
+<h2 id="floordiffusion-diffusion-model-based-conditional-floorplan-image-generation-method-using-parameter-efficient-fine-tuning-and-image-inpainting">FloorDiffusion: Diffusion model-based conditional floorplan image generation method using parameter-efficient fine-tuning and image inpainting</h2>
+<p><a href="https://github.com/JongHwa-Shim/FloorDiffusion/blob/master/datasets.zip">Dataset</a> · <a href="https://github.com/JongHwa-Shim/FloorDiffusion">Code</a></p>
+<p>提供LoRA、预处理与基线代码；</p>
+<p>作者仓库根见datasets.zip；</p>
+<h2 id="gsdiff-synthesizing-vector-floorplans-via-geometry-enhanced-structural-graph-generation">GSDiff: Synthesizing Vector Floorplans via Geometry-enhanced Structural Graph Generation</h2>
+<p><a href="https://github.com/SizheHu/GSDiff">Code</a></p>
+<h2 id="msd-a-benchmark-dataset-for-floor-plan-generation-of-building-complexes">MSD: A Benchmark Dataset for Floor Plan Generation of Building Complexes</h2>
+<p><a href="https://caspervanengelenburg.github.io/msd-eccv24-page/">Project</a> · <a href="https://www.kaggle.com/datasets/caspervanengelenburg/modified-swiss-dwellings">Dataset</a> · <a href="https://github.com/caspervanengelenburg/msd">Repository</a></p>
+<p>提供数据清理、图提取与使用notebooks。</p>
+<p>作者仓库链接的MSD完整数据集；包含图像、几何和访问关系图。</p>
+<h2 id="quality-assessment-of-residential-layout-designs-generated-by-relational-generative-adversarial-networks-gans">Quality assessment of residential layout designs generated by relational Generative Adversarial Networks (GANs)</h2>
+<p><a href="https://bilab.engineering.nyu.edu/projects/ai-arch">Project</a></p>
+<h2 id="housediffusion-vector-floorplan-generation-via-a-diffusion-model-with-discrete-and-continuous-denoising">HouseDiffusion: Vector Floorplan Generation via a Diffusion Model With Discrete and Continuous Denoising</h2>
+<p><a href="https://github.com/aminshabani/house_diffusion">Code</a></p>
+<h2 id="wallplan-synthesizing-floorplans-by-learning-to-generate-wall-graphs">WallPlan: Synthesizing Floorplans by Learning to Generate Wall Graphs</h2>
+<p><a href="https://wutomwu.github.io/publications/2022-WallPlan/paper.pdf">Project</a> · <a href="https://github.com/cgjiahui/WallPlan">Code</a></p>
+<p>作者仓库提供train、test、utils.py及PDF使用说明。</p>
+<h2 id="graph2plan-learning-floorplan-generation-from-layout-graphs">Graph2Plan: Learning Floorplan Generation from Layout Graphs</h2>
+<p><a href="https://github.com/HanHan55/Graph2plan">Dataset</a> · <a href="https://github.com/HanHan55/Graph2plan">Code</a></p>
+<p>原始RPLAN作者主页关联的预处理数据入口；实际数据文件、许可与训练划分须另核</p>
+<h2 id="data-driven-interior-plan-generation-for-residential-buildings">Data-driven interior plan generation for residential buildings</h2>
+<p><a href="https://wutomwu.github.io/publications/2019-DeepLayout/paper.pdf">Project</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwteilXzURRKDI5QopWCyOGkeb_CFFbRwtQ0SOPhEg0KGSfw/viewform">Dataset</a></p>
+<p>作者提供的数据申请入口；须依原页条件申请，不是直接下载地址</p>
+<h2 id="floora-a-human-aligned-domain-specific-language-model-for-architectural-design">FLOORA: A Human-Aligned Domain-Specific Language Model for Architectural Design</h2>
+<p><a href="https://arxiv.org/abs/2609.36064">Paper</a> · <a href="https://github.com/AutodeskAILab/floora">Code</a></p>
+<p>作者实现提供专用语法tokenizer、数据加载、推理与几何解析接口。</p>
+<h2 id="papers--按公开时间倒序">Papers · 按公开时间倒序</h2>
+<h3 id="综述">综述</h3>
+<ul>
+<li>
+<p>[2025-06 · 发表] <strong><a href="https://doi.org/10.1016/j.autcon.2025.106174">Generative AI in architectural design: Application, data, and evaluation methods</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2025.106174">Paper</a> · <a href="https://yonsei.elsevierpure.com/en/publications/generative-ai-in-architectural-design-application-data-and-evalua/">Project</a></p>
+</li>
+<li>
+<p>[2025-04-16 · 发表] <strong><a href="https://doi.org/10.1038/s44406-025-00002-8">A review of artificial intelligence methodologies in computational automated generation of high performance floorplans</a></strong> · npj Clean Energy · <a href="https://doi.org/10.1038/s44406-025-00002-8">Paper</a></p>
+</li>
+</ul>
+<h3 id="约束求解与先例设计">约束求解与先例设计</h3>
+<ul>
+<li>
+<p>[2026-11-30 · 首稿] <strong><a href="https://arxiv.org/abs/2612.00528">Spatial Precedent as Generative Resource: A Retrieval and Adaptation Framework for Residential Floor Plan Design</a></strong> · arXiv · <a href="https://arxiv.org/abs/2612.00528">Paper</a></p>
+</li>
+<li>
+<p>[2026-11-28 · 首稿] <strong><a href="https://arxiv.org/abs/2611.38814">FloorSight: Constraint-Guided Generation of Floorplan Room Graphs</a></strong> · arXiv · <a href="https://arxiv.org/abs/2611.38814">Paper</a></p>
+</li>
+<li>
+<p>[2026-10-16 · 首次上线] <strong><a href="https://doi.org/10.1108/ECAM-06-2026-1251">Optimizing corridor-type apartment floor layouts under regulatory constraints: a hybrid GA–SA–PSO and SWARA–CoCoSo approach</a></strong> · Engineering, Construction and Architectural Management · <a href="https://doi.org/10.1108/ECAM-06-2026-1251">Paper</a></p>
+</li>
+<li>
+<p>[2026-09-07 · 会期] <strong><a href="https://orca.cardiff.ac.uk/id/eprint/187075/">Enhancing generative graph-based optimisation: evaluating the impact of simulated annealing on genetic algorithm efficiency</a></strong> · eCAADe 2026 · <a href="https://orca.cardiff.ac.uk/id/eprint/187075/">Paper</a></p>
+</li>
+<li>
+<p>[2026-09-07 · 会期] <strong><a href="https://researchportal.ulisboa.pt/en/publications/regulated-creativity-a-hierarchical-parametric-graph-for-regulati/">Regulated Creativity: A Hierarchical Parametric Graph for Regulation-Aware Algorithmic Layout Design</a></strong> · eCAADe 2026 · <a href="https://researchportal.ulisboa.pt/en/publications/regulated-creativity-a-hierarchical-parametric-graph-for-regulati/">Paper</a> · <a href="https://web.ist.utl.pt/antonio.menezes.leitao/ADA/documents/publications_docs/2026_RegulatedCreativity.pdf">PDF</a></p>
+</li>
+<li>
+<p>[2026-09 · 发表] <strong><a href="https://doi.org/10.1016/j.aei.2026.104461">Single-Agent RL approach for path planning and floor plan design in dynamic environments</a></strong> · Advanced Engineering Informatics · <a href="https://doi.org/10.1016/j.aei.2026.104461">Paper</a></p>
+</li>
+<li>
+<p>[2026-07-15 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.jobe.2026.117198">A deep reinforcement learning-driven method for generating alternative architectural spatial layouts</a></strong> · Journal of Building Engineering · <a href="https://doi.org/10.1016/j.jobe.2026.117198">Paper</a></p>
+</li>
+<li>
+<p>[2026-07 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.autcon.2026.106878">Integrating spatial and structural considerations in floor plan transformations of historic masonry buildings</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2026.106878">Paper</a></p>
+</li>
+<li>
+<p>[2026-06-19 · 首稿] <strong><a href="https://arxiv.org/abs/2606.21159">DPLAN: Minimal Connectivity to Floorplan Generation</a></strong> · arXiv · <a href="https://arxiv.org/abs/2606.21159">Paper</a></p>
+</li>
+<li>
+<p>[2026-02 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.cag.2025.104506">Automated generation of housing layouts using graph-rules</a></strong> · Computers &amp; Graphics · <a href="https://doi.org/10.1016/j.cag.2025.104506">Paper</a></p>
+</li>
+<li>
+<p>[2026 · 发表／卷期] <strong><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130">Automatic Residential Floorplan Generation Combining LLM Multi-Agent Pipeline and Mixed-Integer Programming</a></strong> · KIISE Transactions on Computing Practices · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130">Paper</a></p>
+</li>
+<li>
+<p>[2025-11 · 发表] <strong><a href="https://doi.org/10.1016/j.aei.2025.103702">Controllable and flexible residential floor plan layout design based on multi-agent deep reinforcement learning with layout prior size and similar experience abandon</a></strong> · Advanced Engineering Informatics · <a href="https://doi.org/10.1016/j.aei.2025.103702">Paper</a></p>
+</li>
+<li>
+<p>[2024-12-15 · 发表] <strong><a href="https://doi.org/10.1016/j.eswa.2024.125167">Generative design for complex floorplans in high-rise residential buildings: A Monte Carlo tree search-based self-organizing multi-agent system (MCTS-MAS) solution</a></strong> · Expert Systems with Applications · <a href="https://doi.org/10.1016/j.eswa.2024.125167">Paper</a> · <a href="https://hub.hku.hk/handle/10722/382577">Project</a></p>
+</li>
+</ul>
+<h3 id="图与对抗生成">图与对抗生成</h3>
+<ul>
+<li>
+<p>[2026-09-08 · 公开时间] <strong><a href="https://doi.org/10.1016/j.foar.2026.07.013">Gradient-based representation for open-plan residential layout generation with architectural evaluation</a></strong> · Frontiers of Architectural Research · <a href="https://doi.org/10.1016/j.foar.2026.07.013">Paper</a></p>
+</li>
+<li>
+<p>[2026-09 · 发表] <strong><a href="https://doi.org/10.1016/j.aei.2026.104799">HyperMB: A hypergraph representation and learning framework for modular building layout design decisions</a></strong> · Advanced Engineering Informatics · <a href="https://doi.org/10.1016/j.aei.2026.104799">Paper</a></p>
+</li>
+<li>
+<p>[2026-06-03 · 首次上线] <strong><a href="https://doi.org/10.1007/s44223-026-00123-9">Adjacency-driven floor plan generation with Pix2Pix: a hybrid user-centered workflow</a></strong> · Architectural Intelligence · <a href="https://doi.org/10.1007/s44223-026-00123-9">Paper</a></p>
+</li>
+<li>
+<p>[2026-06 · 发表／卷期] <strong><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Miao_Nestwork_Conditional_3D_Furnished_House_Layout_Generation_through_Latent_Heterogeneous_CVPR_2026_paper.html">Nestwork: Conditional 3D Furnished House Layout Generation through Latent Heterogeneous Graph Diffusion</a></strong> · CVPR 2026 主会 · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Miao_Nestwork_Conditional_3D_Furnished_House_Layout_Generation_through_Latent_Heterogeneous_CVPR_2026_paper.html">Paper</a></p>
+</li>
+<li>
+<p>[2026-04-06 · 公开时间] <strong><a href="https://doi.org/10.1080/17452007.2026.2651208">A hybrid GAN–GAT workflow to automate floor plan generation and improve early-stage building design processes</a></strong> · Architectural Engineering and Design Management · <a href="https://doi.org/10.1080/17452007.2026.2651208">Paper</a></p>
+</li>
+<li>
+<p>[2026-03-30 · 首次上线] <strong><a href="https://doi.org/10.1111/cgf.70370">Floorplan Generation by Alternating Geometry and Semantics Optimization</a></strong> · Computer Graphics Forum 2026 · <a href="https://doi.org/10.1111/cgf.70370">Paper</a> · <a href="https://wutomwu.github.io/publications/2026-FloorplanGSO/paper.pdf">Project</a></p>
+</li>
+</ul>
+<h3 id="扩散与矢量生成">扩散与矢量生成</h3>
+<ul>
+<li>
+<p>[2026-12 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.compind.2026.104527">Multi-stage diffusion models for accessible multi-occupancy layout generation and human-in-the-loop refinement</a></strong> · Computers in Industry · <a href="https://doi.org/10.1016/j.compind.2026.104527">Paper</a></p>
+</li>
+<li>
+<p>[2026-11 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.aei.2026.105110">FreeLayout: Free range multi-modal input to free form floorplan generation</a></strong> · Advanced Engineering Informatics · <a href="https://doi.org/10.1016/j.aei.2026.105110">Paper</a></p>
+</li>
+<li>
+<p>[2026-10 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.autcon.2026.107120">Masked irregular layout planning from partial input with fused modalities</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2026.107120">Paper</a> · <a href="https://github.com/HangZhangZ/MaskLayout">Code</a></p>
+</li>
+<li>
+<p>[2026-07-13 · 首次上线] <strong><a href="https://doi.org/10.1109/ACCESS.2026.3712766">Single-Stage Graph-Based Floorplan Generation</a></strong> · IEEE Access · <a href="https://doi.org/10.1109/ACCESS.2026.3712766">Paper</a></p>
+</li>
+<li>
+<p>[2026-06-11 · 上线] <strong><a href="https://www.mdpi.com/2075-5309/16/12/2348">Exploration of Early-Stage Floor Plan Design for University Research Buildings Based on a Conditional Diffusion Model</a></strong> · Buildings · <a href="https://www.mdpi.com/2075-5309/16/12/2348">Paper</a></p>
+</li>
+<li class="paper-visual-entry"><figure class="paper-figure"><p class="figure-image"><a href="assets/figures/university-research-diffusion-2026-fig-04.png"><img alt="条件生成的平面方案" decoding="async" height="2381" loading="lazy" src="assets/figures/university-research-diffusion-2026-fig-04.png" width="2987"/></a></p>
+<p class="figure-caption"><strong>条件生成的平面方案。</strong> 同一边界条件下对照真实布局及不同模型的功能分区输出，观察交通组织、区域形状和空间配置。</p>
+<p class="figure-credit">图4 · Zimo Chen et al. · <a href="https://www.mdpi.com/2075-5309/16/12/2348">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li>
+<p>[2026-05 · 公开时间] <strong><a href="https://ieeexplore.ieee.org/document/11582704/">C²Plan: Vector Floorplan Generation via Conditional Constrained Diffusion Model</a></strong> · CSCWD 2026 · <a href="https://ieeexplore.ieee.org/document/11582704/">Paper</a></p>
+</li>
+<li>
+<p>[2026-02-23 · 首稿] · 发表 2026-07 <strong><a href="https://doi.org/10.1109/tvcg.2026.3665422">Directly from Alpha to Omega: Controllable End-to-End Vector Floor Plan Generation</a></strong> · IEEE Transactions on Visualization and Computer Graphics · <a href="https://doi.org/10.1109/tvcg.2026.3665422">Paper</a></p>
+</li>
+<li>
+<p>[2026-02-06 · 首稿] · 发表 2026-03-30 <strong><a href="https://doi.org/10.1111/cgf.70360">TLC‐Plan: A Two‐Level Codebook Based Network for End‐to‐End Vector Floorplan Generation</a></strong> · Computer Graphics Forum 2026 · <a href="https://doi.org/10.1111/cgf.70360">Paper</a> · <a href="https://github.com/w695874/TLC-PLAN">Code</a></p>
+</li>
+<li>
+<p>[2026-02-02 · 首稿] · 发表 2026 <strong><a href="https://doi.org/10.14428/esann/2026.es2026-75">Boundary-Constrained Diffusion Models for Floorplan Generation: Balancing Realism and Diversity</a></strong> · ESANN 2026 · <a href="https://doi.org/10.14428/esann/2026.es2026-75">Paper</a></p>
+</li>
+<li>
+<p>[2026-01-29 · 首次上线] <strong><a href="https://doi.org/10.3390/buildings16030558">FP-MAE: A Self-Supervised Model for Floorplan Generation with Incomplete Inputs</a></strong> · Buildings · <a href="https://doi.org/10.3390/buildings16030558">Paper</a></p>
+
+</li>
+<li>
+<p>[2026 · 发表／卷期] <strong><a href="https://neurips.cc/virtual/2026/poster/152710">LayoutBridge: Anisotropic Brownian Bridges for Public Indoor Floorplan Generation</a></strong> · NeurIPS 2026 主会 · <a href="https://neurips.cc/virtual/2026/poster/152710">Paper</a> · <a href="https://github.com/lalalalaxxx/LayoutBridge">Code</a></p>
+</li>
+<li>
+<p>[2026 · 发表／卷期] <strong><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Lian_CG-Floor_Centroid-Guided_Diffusion_for_Large-Scale_Floorplan_Generation_CVPR_2026_paper.html">CG-Floor: Centroid-Guided Diffusion for Large-Scale Floorplan Generation</a></strong> · CVPR 2026 主会 · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Lian_CG-Floor_Centroid-Guided_Diffusion_for_Large-Scale_Floorplan_Generation_CVPR_2026_paper.html">Paper</a> · <a href="https://github.com/franklhj/CG-Floor">Code</a> · <a href="https://cic.tju.edu.cn/faculty/likun/projects/CG-Floor/index.html">Project</a></p>
+</li>
+<li>
+<p>[2025-10-27 · 发表] <strong><a href="https://doi.org/10.1145/3746027.3754556">FloorplanSBS: Synthesizing Vector Floorplans by Patch-Based Floorplan Segmentation</a></strong> · ACM Multimedia 2025 · <a href="https://doi.org/10.1145/3746027.3754556">Paper</a> · <a href="https://wutomwu.github.io/publications/2025-FloorplanSBS/paper.pdf">Project</a></p>
+</li>
+<li>
+<p>[2025-10 · 发表] <strong><a href="https://doi.org/10.1016/j.autcon.2025.106408">Unified residential floor plan generation with multimodal inputs</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2025.106408">Paper</a></p>
+</li>
+<li>
+<p>[2025-10 · 发表] <strong><a href="https://doi.org/10.1109/TVCG.2025.3559682">Eliminating Rasterization: Direct Vector Floor Plan Generation With DiffPlanner</a></strong> · IEEE Transactions on Visualization and Computer Graphics · <a href="https://doi.org/10.1109/TVCG.2025.3559682">Paper</a> · <a href="https://github.com/shidong-wang/DiffPlanner">Code</a></p>
+</li>
+<li>
+<p>[2025-09-30 · 首稿] · 发表 2026 <strong><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/895c0e207b1935768bf0187a48947fa5-Abstract-Conference.html">Contrastive Diffusion Guidance for Spatial Inverse Problems</a></strong> · ICLR 2026 主会 · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/895c0e207b1935768bf0187a48947fa5-Abstract-Conference.html">Paper</a> · <a href="https://github.com/coguide/coguide">Code</a> · <a href="https://coguide.github.io/">Project</a></p>
+</li>
+<li>
+<p>[2025-09 · 发表] <strong><a href="https://doi.org/10.1016/j.autcon.2025.106332">Generating accessible multi-occupancy floor plans with fine-grained control using a diffusion model</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2025.106332">Paper</a></p>
+</li>
+<li>
+<p>[2024-10-28 · 发表] <strong><a href="https://doi.org/10.1145/3664647.3680681">Cons2Plan: Vector Floorplan Generation from Various Conditions via a Learning Framework based on Conditional Diffusion Models</a></strong> · ACM Multimedia 2024 · <a href="https://doi.org/10.1145/3664647.3680681">Paper</a></p>
+</li>
+<li>
+<p>[2024-10 · 发表] <strong><a href="https://doi.org/10.1016/j.jobe.2024.110320">FloorDiffusion: Diffusion model-based conditional floorplan image generation method using parameter-efficient fine-tuning and image inpainting</a></strong> · Journal of Building Engineering · <a href="https://doi.org/10.1016/j.jobe.2024.110320">Paper</a> · <a href="https://github.com/JongHwa-Shim/FloorDiffusion">Code</a> · <a href="https://github.com/JongHwa-Shim/FloorDiffusion/blob/master/datasets.zip">Data</a></p>
+</li>
+<li>
+<p>[2024-08-29 · 首稿] · 发表 2025-04-11 <strong><a href="https://doi.org/10.1609/aaai.v39i16.33904">GSDiff: Synthesizing Vector Floorplans via Geometry-enhanced Structural Graph Generation</a></strong> · AAAI 2025 · <a href="https://doi.org/10.1609/aaai.v39i16.33904">Paper</a> · <a href="https://github.com/SizheHu/GSDiff">Code</a></p>
+</li>
+<li>
+<p>[2024 · 发表／卷期] <strong><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_MaskPLAN_Masked_Generative_Layout_Planning_from_Partial_Input_CVPR_2024_paper.html">MaskPLAN: Masked Generative Layout Planning from Partial Input</a></strong> · CVPR 2024 主会 · <a href="https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_MaskPLAN_Masked_Generative_Layout_Planning_from_Partial_Input_CVPR_2024_paper.html">Paper</a></p>
+</li>
+</ul>
+<h3 id="语言与交互设计">语言与交互设计</h3>
+<ul>
+<li>
+<p>[2026-12-03 · 首稿] <strong><a href="https://arxiv.org/abs/2612.05197">CoPlan: Interactive Floorplan Co-Design with Structured Spatial Reasoning and Adaptive Memory</a></strong> · arXiv · <a href="https://arxiv.org/abs/2612.05197">Paper</a></p>
+</li>
+<li>
+<p>[2026-10-15 · 首稿] <strong><a href="https://arxiv.org/abs/2610.21366">RenoLayout: Unified Floorplan Renovation and Furniture Layout for Constraint-Aware Residential Design</a></strong> · arXiv · <a href="https://arxiv.org/abs/2610.21366">Paper</a></p>
+</li>
+<li>
+<p>[2026-10-15 · 上线] <strong><a href="https://link.springer.com/article/10.1007/s44163-026-02481-9">An evaluation guided multiagent framework for generating floor plans that comply with municipal building regulations</a></strong> · Discover Artificial Intelligence · <a href="https://link.springer.com/article/10.1007/s44163-026-02481-9">Paper</a></p>
+</li>
+<li>
+<p>[2026-09-28 · 首稿] <strong><a href="https://arxiv.org/abs/2609.36064">FLOORA: A Human-Aligned Domain-Specific Language Model for Architectural Design</a></strong> · arXiv · <a href="https://arxiv.org/abs/2609.36064">Paper</a> · <a href="https://github.com/AutodeskAILab/floora">Code</a></p>
+</li>
+<li>
+<p>[2026-08-07 · 首次上线] <strong><a href="https://doi.org/10.1061/JCCEE5.CPENG-7723">A Multiagent Large Language Model–Based System for Early-Stage Building Layout Planning</a></strong> · Journal of Computing in Civil Engineering · <a href="https://doi.org/10.1061/JCCEE5.CPENG-7723">Paper</a></p>
+</li>
+<li>
+<p>[2026-06-05 · 首次上线] <strong><a href="https://doi.org/10.1016/j.autcon.2026.107037">Text-conditioned irregular floorplan generation via composable inpainting diffusion</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2026.107037">Paper</a> · <a href="https://github.com/HangZhangZ/TextPLAN">Code</a></p>
+</li>
+<li>
+<p>[2026-06-04 · 首稿] · 发表 2026-09-13 <strong><a href="https://link.springer.com/chapter/10.1007/978-3-032-37335-9_3">HomeWorld: A Unified Floorplan-to-Furnished Framework for Generating Controllable, Densely Interactive Whole-Home Scenes</a></strong> · ECCV 2026 · <a href="https://link.springer.com/chapter/10.1007/978-3-032-37335-9_3">Paper</a> · <a href="https://github.com/Kairos-HomeWorld/HomeWorld">Code</a> · <a href="https://kairos-homeworld.github.io/">Project</a> · <a href="https://huggingface.co/datasets/Kairos-HomeWorld/HomeWorld-Data">Data</a></p>
+</li>
+<li>
+<p>[2026-06 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.inffus.2025.104091">ChatAssistDesign: A language-interactive framework for iterative vector floorplan generation via conditional diffusion</a></strong> · Information Fusion · <a href="https://doi.org/10.1016/j.inffus.2025.104091">Paper</a></p>
+</li>
+<li>
+<p>[2026-05-18 · 首稿] <strong><a href="https://arxiv.org/abs/2605.18932">HypergraphFormer: Learning Hypergraphs from LLMs for Editable Floor Plan Generation</a></strong> · arXiv · <a href="https://arxiv.org/abs/2605.18932">Paper</a></p>
+</li>
+<li>
+<p>[2026-05-13 · 首稿] · 发表 2026-07 <strong><a href="https://aclanthology.org/2026.findings-acl.1326/">Generative Floor Plan Design with LLMs via Reinforcement Learning with Verifiable Rewards</a></strong> · ACL 2026 Findings · <a href="https://aclanthology.org/2026.findings-acl.1326/">Paper</a> · <a href="https://github.com/ludolara/floor-plan-rlvr">Code</a></p>
+</li>
+<li>
+<p>[2026-04-06 · 首稿] <strong><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Shiohara_Unified_Vector_Floorplan_Generation_via_Markup_Representation_CVPR_2026_paper.html">Unified Vector Floorplan Generation via Markup Representation</a></strong> · CVPR 2026 主会 · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Shiohara_Unified_Vector_Floorplan_Generation_via_Markup_Representation_CVPR_2026_paper.html">Paper</a> · <a href="https://mapooon.github.io/FMLPage/">Project</a></p>
+</li>
+<li>
+<p>[2026-03-12 · 首稿] <strong><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Tokenization_Allows_Multimodal_Large_Language_Models_to_Understand_Generate_and_CVPR_2026_paper.html">Tokenization Allows Multimodal Large Language Models to Understand, Generate and Edit Architectural Floor Plans</a></strong> · CVPR 2026 主会 · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Tokenization_Allows_Multimodal_Large_Language_Models_to_Understand_Generate_and_CVPR_2026_paper.html">Paper</a> · <a href="https://housemind.github.io/">Project</a> · <a href="https://cloud.tsinghua.edu.cn/f/7cbe9e7039f843e78236/">Data</a></p>
+</li>
+<li>
+<p>[2026-01-22 · 首次上线] <strong><a href="https://link.springer.com/chapter/10.1007/978-981-95-0974-4_2">A Cross-Modal AI Approach to Spatial Layout Generation: Fusing Graph, Text, and Boundary</a></strong> · AI for Architecture · CDAC 2024 proceedings (2026) · <a href="https://link.springer.com/chapter/10.1007/978-981-95-0974-4_2">Paper</a> · <a href="https://link.springer.com/content/pdf/10.1007/978-981-95-0974-4_2.pdf?pdf=inline+link">PDF</a></p>
+</li>
+<li>
+<p>[2025-12 · 发表] <strong><a href="https://doi.org/10.1016/j.autcon.2025.106512">LLM-based framework for automated and customized floor plan design</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2025.106512">Paper</a></p>
+</li>
+<li>
+<p>[2025-12 · 发表] <strong><a href="https://doi.org/10.1016/j.gmod.2025.101303">FlexPlan: High-flexibility interactive floorplan design based on ArchiGraph</a></strong> · Graphical Models · <a href="https://doi.org/10.1016/j.gmod.2025.101303">Paper</a></p>
+</li>
+<li>
+<p>[2025-08 · 发表] <strong><a href="https://doi.org/10.1016/j.autcon.2025.106253">Prompts to layouts: Hybrid graph neural network and agent-based model for generative architectural design</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2025.106253">Paper</a></p>
+</li>
+<li>
+<p>[2025-06-12 · 首稿] <strong><a href="https://conf.dap.tuwien.ac.at/preprints/ecaade2025/ecaade2025_128.pdf">FloorPlan-DeepSeek (FPDS): A multimodal approach to floorplan generation using vector-based next room prediction</a></strong> · eCAADe 2025 · <a href="https://conf.dap.tuwien.ac.at/preprints/ecaade2025/ecaade2025_128.pdf">Paper</a></p>
+</li>
+<li>
+<p>[2025 · 书目年] <strong><a href="https://aclanthology.org/2025.acl-long.331/">FloorPlan-LLaMa: Aligning Architects’ Feedback and Domain Knowledge in Architectural Floor Plan Generation</a></strong> · ACL 2025 主会 · <a href="https://aclanthology.org/2025.acl-long.331/">Paper</a></p>
+</li>
+<li>
+<p>[2025 · 书目年] <strong><a href="https://aclanthology.org/2025.emnlp-main.473/">CARD: Cross-modal Agent Framework for Generative and Editable Residential Design</a></strong> · EMNLP 2025 主会 · <a href="https://aclanthology.org/2025.emnlp-main.473/">Paper</a></p>
+</li>
+<li>
+<p>[2024-11-19 · 首稿] · 发表 2026 <strong><a href="https://doi.org/10.1609/aaai.v40i16.38417">HouseTune: Two-Stage Floorplan Generation with LLM Assistance</a></strong> · AAAI 2026 · <a href="https://doi.org/10.1609/aaai.v40i16.38417">Paper</a> · <a href="https://ojs.aaai.org/index.php/AAAI/article/download/38417/42379">PDF</a></p>
+</li>
+</ul>
+<h3 id="性能驱动设计">性能驱动设计</h3>
+<ul>
+<li>
+<p>[2026-12-01 · 发表] <strong><a href="https://doi.org/10.1016/j.buildenv.2026.115387">AURA: Automated universal floor plan replication for airflow and thermal analysis</a></strong> · Building and Environment · <a href="https://doi.org/10.1016/j.buildenv.2026.115387">Paper</a> · <a href="https://github.com/juliet29/p1gen">Code</a> · <a href="https://data.mendeley.com/datasets/3hx2jr44jb/1">Data</a></p>
+</li>
+<li>
+<p>[2026-12-01 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.buildenv.2026.115357">Multi-objective generative design of floor plans and windows for energy use, thermal comfort, and daylight performance in a Seoul apartment unit</a></strong> · Building and Environment · <a href="https://doi.org/10.1016/j.buildenv.2026.115357">Paper</a></p>
+</li>
+<li>
+<p>[2026-10-01 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.enbuild.2026.117818">Cascaded generative design framework for modular prefabricated buildings involving multi-performance response</a></strong> · Energy and Buildings · <a href="https://doi.org/10.1016/j.enbuild.2026.117818">Paper</a></p>
+</li>
+<li>
+<p>[2026-09 · 发表] <strong><a href="https://doi.org/10.1016/j.jobe.2026.117382">An integrated intelligent design framework for modular buildings: From multi-shape layout generation to structural performance comparison</a></strong> · Journal of Building Engineering · <a href="https://doi.org/10.1016/j.jobe.2026.117382">Paper</a></p>
+</li>
+<li>
+<p>[2026-07-11 · 公开时间] <strong><a href="https://doi.org/10.1080/13467581.2026.2686914">A visual privacy-aware plan layout generation framework</a></strong> · Journal of Asian Architecture and Building Engineering · <a href="https://doi.org/10.1080/13467581.2026.2686914">Paper</a> · <a href="https://data.mendeley.com/datasets/3rsr9jj8wv/1">Data</a></p>
+</li>
+<li>
+<p>[2026-05-26 · 首次上线] <strong><a href="https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/">Automated Building Layout Generation and Evaluation through Stakeholder Values</a></strong> · Journal of Architectural Engineering · <a href="https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/">Paper</a> · <a href="https://github.com/svijaya16/Values-driven-Automated-Layout-Generation-and-Evaluation-VALGEN-">Code</a></p>
+</li>
+<li>
+<p>[2026-04-26 · 会期] <strong><a href="https://www.researchgate.net/publication/404030040_Climate-Aware_Adaptive_Regeneration_of_Ageing_Housing_Stock_An_Agent-based_Framework_for_Residential_Layout_Design_and_Optimisation">Climate-Aware Adaptive Regeneration of Ageing Housing Stock: An Agent-Based Framework for Residential Layout Design and Optimisation</a></strong> · CAADRIA 2026 · <a href="https://www.researchgate.net/publication/404030040_Climate-Aware_Adaptive_Regeneration_of_Ageing_Housing_Stock_An_Agent-based_Framework_for_Residential_Layout_Design_and_Optimisation">Paper</a></p>
+</li>
+<li>
+<p>[2026-04-09 · 首稿] <strong><a href="https://diglib.eg.org/handle/10.2312/egs20261019">What a Comfortable World: Ergonomic Principles Guided Apartment Layout Generation</a></strong> · Eurographics 2026 Short Papers · <a href="https://diglib.eg.org/handle/10.2312/egs20261019">Paper</a> · <a href="https://github.com/Musialski-Research-Group/WhatAComfortableWorld">Code</a> · <a href="https://comfortableworld.github.io/">Project</a></p>
+</li>
+<li>
+<p>[2026-04 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.dibe.2026.100934">Proactive health oriented residential floor plan generation via controllable multi agent deep reinforcement learning</a></strong> · Developments in the Built Environment · <a href="https://doi.org/10.1016/j.dibe.2026.100934">Paper</a></p>
+</li>
+<li>
+<p>[2026-03-12 · 首次上线] <strong><a href="https://doi.org/10.1093/jcde/qwag024">The application of a deep reinforcement learning method in performance-based building renovation</a></strong> · Journal of Computational Design and Engineering · <a href="https://doi.org/10.1093/jcde/qwag024">Paper</a></p>
+</li>
+<li>
+<p>[2026-02-22 · 首次上线] <strong><a href="https://doi.org/10.1016/j.enbuild.2026.117213">Space layout automation and optimization for energy-efficient buildings: A multi-objective evolutionary approach with machine learning analytics</a></strong> · Energy and Buildings · <a href="https://doi.org/10.1016/j.enbuild.2026.117213">Paper</a></p>
+</li>
+<li>
+<p>[2026-02-01 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.scs.2026.107134">Residential-ECG: AI-driven one-step generation of low-energy residential floor plans</a></strong> · Sustainable Cities and Society · <a href="https://doi.org/10.1016/j.scs.2026.107134">Paper</a></p>
+</li>
+<li>
+<p>[2025-12-23 · 首次上线] <strong><a href="https://doi.org/10.1016/j.jobe.2025.115028">Climate-adaptive building design through explainable AI: 3D spatial layout automation and evolutionary optimization across climate zones</a></strong> · Journal of Building Engineering · <a href="https://doi.org/10.1016/j.jobe.2025.115028">Paper</a> · <a href="https://www.cribelab.org/publications/climate-adaptive-building-design-through-explainable-ai-3d-spatial-layout-automation-and-evolutionary-optimization-across-climate-zones">Project</a></p>
+</li>
+<li>
+<p>[2025-12 · 发表] <strong><a href="https://doi.org/10.1016/j.autcon.2025.106556">Automated simulation modeling and sustainable performance evaluation for flat layout design</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2025.106556">Paper</a></p>
+</li>
+<li>
+<p>[2025-11-29 · 首稿] <strong><a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Zeng_GreenPlanner_Practical_Floorplan_Layout_Generation_via_an_Energy-Aware_and_Function-Feasible_CVPRF_2026_paper.html">GreenPlanner: Practical Floorplan Layout Generation via an Energy-Aware and Function-Feasible Generative Framework</a></strong> · CVPR 2026 Findings · <a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Zeng_GreenPlanner_Practical_Floorplan_Layout_Generation_via_an_Energy-Aware_and_Function-Feasible_CVPRF_2026_paper.html">Paper</a></p>
+</li>
+<li>
+<p>[2025-08-26 · 发表] <strong><a href="https://doi.org/10.1007/s12273-025-1337-4">AI-based generation and optimization of energy-efficient residential layouts controlled by contour and room number</a></strong> · Building Simulation · <a href="https://doi.org/10.1007/s12273-025-1337-4">Paper</a></p>
+</li>
+</ul>
+<h3 id="数据与评价">数据与评价</h3>
+<ul>
+<li>
+<p>[2026-12-01 · 首稿] <strong><a href="https://arxiv.org/abs/2612.01873">HouseBench: Would You Live in a Generated Floor Plan?</a></strong> · arXiv · <a href="https://arxiv.org/abs/2612.01873">Paper</a> · <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Code</a> · <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Data</a></p>
+</li>
+<li>
+<p>[2026-11 · 发表] <strong><a href="https://doi.org/10.1016/j.autcon.2026.107189">Room-level conditional graph neural networks for shear wall layout generation in high-rise buildings</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2026.107189">Paper</a></p>
+</li>
+<li>
+<p>[2026-10 · 发表] <strong><a href="https://aclanthology.org/2026.findings-emnlp.634/">BlueprintAgent: Constraint-Triggered Targeted Revisits for Simulation-Ready Generation from Scanned Structural Blueprints</a></strong> · EMNLP 2026 Findings · <a href="https://aclanthology.org/2026.findings-emnlp.634/">Paper</a></p>
+</li>
+<li>
+<p>[2026-08-26 · 发表] <strong><a href="https://doi.org/10.3390/buildings16173422">A Unified Engineering–Semantic Framework for Transforming AI-Generated Residential Floor Plans into CAD Drawings and BIM Models</a></strong> · Buildings · <a href="https://doi.org/10.3390/buildings16173422">Paper</a></p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/engineering-semantic-cad-bim-fig-03.png"><img alt="从房间拓扑到门墙对象逐层核对" decoding="async" height="4480" loading="lazy" src="assets/figures/engineering-semantic-cad-bim-fig-03.png" width="3167"/></a></p>
+<p class="figure-caption"><strong>从房间拓扑到门墙对象逐层核对。</strong> TopoPlan从House-GAN++输出提取房间、邻接和开口关系，经坐标与墙轴整理生成工程语义对象。图中分开解析、清理与对象生成，可将各阶段的转换结果逐项对照。</p>
+<p class="figure-credit">图3 · Yujia Xie et al. · <a href="https://www.mdpi.com/2075-5309/16/17/3422">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li>
+<p>[2026-07-07 · 首稿] <strong><a href="https://arxiv.org/abs/2607.06483">Mitigating Domain Shift in Conditioned Floor Plan Generation: Synthetic Pre-training for Data-Efficient Adaptation</a></strong> · arXiv · <a href="https://arxiv.org/abs/2607.06483">Paper</a></p>
+</li>
+<li>
+<p>[2026-06-24 · 上线] <strong><a href="https://www.mdpi.com/2075-5309/16/13/2502">AI-Assisted Residential Layout Generation: A Comparative Study of PlanFinder and Human-Designed Apartment Plans in Polish Multi-Family Housing</a></strong> · Buildings · <a href="https://www.mdpi.com/2075-5309/16/13/2502">Paper</a></p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/planfinder-polish-evaluation-2026-fig-03.png"><img alt="把候选生成、规则评价与人工判断分开" decoding="async" height="3613" loading="lazy" src="assets/figures/planfinder-polish-evaluation-2026-fig-03.png" width="4419"/></a></p>
+<p class="figure-caption"><strong>把候选生成、规则评价与人工判断分开。</strong> PlanFinder协议将输入平面、强制与补充标准、设计师评审接入同一对照流程；每个住宅生成2–3个候选。比较结果时，可同时追踪候选筛选、建筑条件与评价矩阵。</p>
+<p class="figure-credit">图3 · Jan Szot et al. · <a href="https://www.mdpi.com/2075-5309/16/13/2502">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li>
+<p>[2026-05-15 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.jobe.2026.116144">Deep learning and computer vision for small residential space layout generation and quantitative evaluation</a></strong> · Journal of Building Engineering · <a href="https://doi.org/10.1016/j.jobe.2026.116144">Paper</a></p>
+</li>
+<li>
+<p>[2026-04-26 · 会期] <strong><a href="https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits">Benchmarking pix2pix on Floor Plans: Shape Grammar as a Deterministic Standard for Model Limits</a></strong> · CAADRIA 2026 · <a href="https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits">Paper</a></p>
+</li>
+<li>
+<p>[2026-03-12 · 首次上线] <strong><a href="https://doi.org/10.1007/s44223-026-00114-w">Intelligence assessment for diffusion-based generation of gymnasium field-level plans using deep learning</a></strong> · Architectural Intelligence · <a href="https://doi.org/10.1007/s44223-026-00114-w">Paper</a></p>
+</li>
+<li>
+<p>[2026-03-09 · 上线] · 发表 2026-11 <strong><a href="https://doi.org/10.1016/j.autcon.2026.107193">Why floor plan object detection breaks under real scans: a controlled study of robustness limits</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2026.107193">Paper</a> · <a href="https://github.com/andreacar/floorplan-detection-scan-robustness">Code</a> · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6378246">Project</a> · <a href="https://doi.org/10.5281/zenodo.18890484">Data</a></p>
+</li>
+<li>
+<p>[2026-02-26 · 首稿] <strong><a href="https://arxiv.org/abs/2602.22507">Rethinking Floorplan Generation with Space Syntax: From Design Theory to Model Improvement</a></strong> · arXiv · <a href="https://arxiv.org/abs/2602.22507">Paper</a></p>
+</li>
+<li>
+<p>[2026-02 · 发表] <strong><a href="https://doi.org/10.1016/j.autcon.2025.106681">Predicting building layout structure and features via planar duality and graph neural networks</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2025.106681">Paper</a></p>
+</li>
+<li>
+<p>[2026-01 · 发表] <strong><a href="https://doi.org/10.1016/j.autcon.2025.106659">Multimodal integration for advanced floor plan symbol spotting</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2025.106659">Paper</a></p>
+</li>
+<li>
+<p>[2025-07-10 · 首稿] <strong><a href="https://proceedings.mlr.press/v306/rodionov26a.html">FloorplanQA: A Benchmark for Spatial Reasoning in LLMs using Structured Representations</a></strong> · ICML 2026 主会 · <a href="https://proceedings.mlr.press/v306/rodionov26a.html">Paper</a> · <a href="https://github.com/OldDeLorean/FloorplanQA">Code</a></p>
+</li>
+<li>
+<p>[2024-12-01 · 首稿] · 发表 2025-02 <strong><a href="https://openaccess.thecvf.com/content/WACV2025/html/Ganon_WAFFLE_Multimodal_Floorplan_Understanding_in_the_Wild_WACV_2025_paper.html">WAFFLE: Multimodal Floorplan Understanding in the Wild</a></strong> · WACV 2025 · <a href="https://openaccess.thecvf.com/content/WACV2025/html/Ganon_WAFFLE_Multimodal_Floorplan_Understanding_in_the_Wild_WACV_2025_paper.html">Paper</a> · <a href="https://github.com/TAU-VAILab/WAFFLE">Code</a> · <a href="https://tau-vailab.github.io/WAFFLE/">Project</a> · <a href="https://github.com/TAU-VAILab/WAFFLE#dataset">Data</a></p>
+</li>
+<li>
+<p>[2024-10-09 · 上线] · 发表 2025-06 <strong><a href="https://doi.org/10.1177/14780771241290649">Floor plan generation: The interplay among data, machine, and designer</a></strong> · International Journal of Architectural Computing · <a href="https://doi.org/10.1177/14780771241290649">Paper</a></p>
+</li>
+<li>
+<p>[2024-07-14 · 首稿] · 发表 2024-11-05 <strong><a href="https://doi.org/10.1007/978-3-031-73636-0_4">MSD: A Benchmark Dataset for Floor Plan Generation of Building Complexes</a></strong> · ECCV 2024 · <a href="https://doi.org/10.1007/978-3-031-73636-0_4">Paper</a> · <a href="https://github.com/caspervanengelenburg/msd">Code</a> · <a href="https://caspervanengelenburg.github.io/msd-eccv24-page/">Project</a> · <a href="https://www.kaggle.com/datasets/caspervanengelenburg/modified-swiss-dwellings">Data</a></p>
+</li>
+<li>
+<p>[2024-02 · 发表] <strong><a href="https://doi.org/10.1016/j.autcon.2023.105243">Quality assessment of residential layout designs generated by relational Generative Adversarial Networks (GANs)</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2023.105243">Paper</a> · <a href="https://bilab.engineering.nyu.edu/projects/ai-arch">Project</a></p>
+</li>
+</ul>
+<h3 id="经典与基础">经典与基础</h3>
+<ul>
+<li>
+<p>[2023 · 书目年] <strong><a href="https://openaccess.thecvf.com/content/CVPR2023/html/Shabani_HouseDiffusion_Vector_Floorplan_Generation_via_a_Diffusion_Model_With_Discrete_CVPR_2023_paper.html">HouseDiffusion: Vector Floorplan Generation via a Diffusion Model With Discrete and Continuous Denoising</a></strong> · CVPR 2023 主会 · <a href="https://openaccess.thecvf.com/content/CVPR2023/html/Shabani_HouseDiffusion_Vector_Floorplan_Generation_via_a_Diffusion_Model_With_Discrete_CVPR_2023_paper.html">Paper</a> · <a href="https://github.com/aminshabani/house_diffusion">Code</a></p>
+</li>
+<li>
+<p>[2022-07-22 · 发表] <strong><a href="https://doi.org/10.1145/3528223.3530135">WallPlan: Synthesizing Floorplans by Learning to Generate Wall Graphs</a></strong> · ACM Transactions on Graphics · <a href="https://doi.org/10.1145/3528223.3530135">Paper</a> · <a href="https://github.com/cgjiahui/WallPlan">Code</a> · <a href="https://wutomwu.github.io/publications/2022-WallPlan/paper.pdf">Project</a></p>
+</li>
+<li>
+<p>[2021-10 · 发表] <strong><a href="https://openaccess.thecvf.com/content/ICCV2021/html/Para_Generative_Layout_Modeling_Using_Constraint_Graphs_ICCV_2021_paper.html">Generative Layout Modeling using Constraint Graphs</a></strong> · ICCV 2021 主会 · <a href="https://openaccess.thecvf.com/content/ICCV2021/html/Para_Generative_Layout_Modeling_Using_Constraint_Graphs_ICCV_2021_paper.html">Paper</a></p>
+</li>
+<li>
+<p>[2020-04-27 · 首稿] · 发表 2020-08-12 <strong><a href="https://doi.org/10.1145/3386569.3392391">Graph2Plan: Learning Floorplan Generation from Layout Graphs</a></strong> · ACM Transactions on Graphics · <a href="https://doi.org/10.1145/3386569.3392391">Paper</a> · <a href="https://github.com/HanHan55/Graph2plan">Code</a> · <a href="https://github.com/HanHan55/Graph2plan">Data</a></p>
+</li>
+<li>
+<p>[2019-11-08 · 发表] <strong><a href="https://doi.org/10.1145/3355089.3356556">Data-driven interior plan generation for residential buildings</a></strong> · ACM Transactions on Graphics · <a href="https://doi.org/10.1145/3355089.3356556">Paper</a> · <a href="https://wutomwu.github.io/publications/2019-DeepLayout/paper.pdf">Project</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwteilXzURRKDI5QopWCyOGkeb_CFFbRwtQ0SOPhEg0KGSfw/viewform">Data</a></p>
+</li>
+</ul>
+<h2 id="来源索引">来源索引</h2>
+<h3 id="cscwd-2026-1">CSCWD 2026 (1)</h3>
+<ul>
+<li>[2026-05 · 公开时间] <strong><a href="https://ieeexplore.ieee.org/document/11582704/">C²Plan: Vector Floorplan Generation via Conditional Constrained Diffusion Model</a></strong> · CSCWD 2026 · <a href="https://ieeexplore.ieee.org/document/11582704/">Paper</a></li>
+</ul>
+<h3 id="architectural-engineering-and-design-management-1">Architectural Engineering and Design Management (1)</h3>
+<ul>
+<li>[2026-04-06 · 公开时间] <strong><a href="https://doi.org/10.1080/17452007.2026.2651208">A hybrid GAN–GAT workflow to automate floor plan generation and improve early-stage building design processes</a></strong> · Architectural Engineering and Design Management · <a href="https://doi.org/10.1080/17452007.2026.2651208">Paper</a></li>
+</ul>
+<h3 id="frontiers-of-architectural-research-1">Frontiers of Architectural Research (1)</h3>
+<ul>
+<li>[2026-09-08 · 公开时间] <strong><a href="https://doi.org/10.1016/j.foar.2026.07.013">Gradient-based representation for open-plan residential layout generation with architectural evaluation</a></strong> · Frontiers of Architectural Research · <a href="https://doi.org/10.1016/j.foar.2026.07.013">Paper</a></li>
+</ul>
+<h3 id="journal-of-asian-architecture-and-building-engineering-1">Journal of Asian Architecture and Building Engineering (1)</h3>
+<ul>
+<li>[2026-07-11 · 公开时间] <strong><a href="https://doi.org/10.1080/13467581.2026.2686914">A visual privacy-aware plan layout generation framework</a></strong> · Journal of Asian Architecture and Building Engineering · <a href="https://doi.org/10.1080/13467581.2026.2686914">Paper</a> · <a href="https://data.mendeley.com/datasets/3rsr9jj8wv/1">Data</a></li>
+</ul>
+<h3 id="aaai-2025-1">AAAI 2025 (1)</h3>
+<ul>
+<li>[2024-08-29 · 首稿] · 发表 2025-04-11 <a href="https://doi.org/10.1609/aaai.v39i16.33904">GSDiff: Synthesizing Vector Floorplans via Geometry-enhanced Structural Graph Generation</a></li>
+</ul>
+<h3 id="aaai-2026-1">AAAI 2026 (1)</h3>
+<ul>
+<li>[2024-11-19 · 首稿] · 发表 2026 <strong><a href="https://doi.org/10.1609/aaai.v40i16.38417">HouseTune: Two-Stage Floorplan Generation with LLM Assistance</a></strong> · AAAI 2026 · <a href="https://doi.org/10.1609/aaai.v40i16.38417">Paper</a> · <a href="https://ojs.aaai.org/index.php/AAAI/article/download/38417/42379">PDF</a></li>
+</ul>
+<h3 id="acl-2025-主会-1">ACL 2025 主会 (1)</h3>
+<ul>
+<li>[2025 · 书目年] <a href="https://aclanthology.org/2025.acl-long.331/">FloorPlan-LLaMa: Aligning Architects’ Feedback and Domain Knowledge in Architectural Floor Plan Generation</a></li>
+</ul>
+<h3 id="acl-2026-findings-1">ACL 2026 Findings (1)</h3>
+<ul>
+<li>[2026-05-13 · 首稿] · 发表 2026-07 <strong><a href="https://aclanthology.org/2026.findings-acl.1326/">Generative Floor Plan Design with LLMs via Reinforcement Learning with Verifiable Rewards</a></strong> · ACL 2026 Findings · <a href="https://aclanthology.org/2026.findings-acl.1326/">Paper</a> · <a href="https://github.com/ludolara/floor-plan-rlvr">Code</a></li>
+</ul>
+<h3 id="acm-multimedia-2024-1">ACM Multimedia 2024 (1)</h3>
+<ul>
+<li>[2024-10-28 · 发表] <a href="https://doi.org/10.1145/3664647.3680681">Cons2Plan: Vector Floorplan Generation from Various Conditions via a Learning Framework based on Conditional Diffusion Models</a></li>
+</ul>
+<h3 id="acm-multimedia-2025-1">ACM Multimedia 2025 (1)</h3>
+<ul>
+<li>[2025-10-27 · 发表] <a href="https://doi.org/10.1145/3746027.3754556">FloorplanSBS: Synthesizing Vector Floorplans by Patch-Based Floorplan Segmentation</a></li>
+</ul>
+<h3 id="acm-transactions-on-graphics-3">ACM Transactions on Graphics (3)</h3>
+<ul>
+<li>
+<p>[2022-07-22 · 发表] <a href="https://doi.org/10.1145/3528223.3530135">WallPlan: Synthesizing Floorplans by Learning to Generate Wall Graphs</a></p>
+</li>
+<li>
+<p>[2020-04-27 · 首稿] · 发表 2020-08-12 <a href="https://doi.org/10.1145/3386569.3392391">Graph2Plan: Learning Floorplan Generation from Layout Graphs</a></p>
+</li>
+<li>
+<p>[2019-11-08 · 发表] <a href="https://doi.org/10.1145/3355089.3356556">Data-driven interior plan generation for residential buildings</a></p>
+</li>
+</ul>
+<h3 id="advanced-engineering-informatics-4">Advanced Engineering Informatics (4)</h3>
+<ul>
+<li>
+<p>[2026-11 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.aei.2026.105110">FreeLayout: Free range multi-modal input to free form floorplan generation</a></strong> · Advanced Engineering Informatics · <a href="https://doi.org/10.1016/j.aei.2026.105110">Paper</a></p>
+</li>
+<li>
+<p>[2026-09 · 发表] <a href="https://doi.org/10.1016/j.aei.2026.104799">HyperMB: A hypergraph representation and learning framework for modular building layout design decisions</a></p>
+</li>
+<li>
+<p>[2026-09 · 发表] <a href="https://doi.org/10.1016/j.aei.2026.104461">Single-Agent RL approach for path planning and floor plan design in dynamic environments</a></p>
+</li>
+<li>
+<p>[2025-11 · 发表] <a href="https://doi.org/10.1016/j.aei.2025.103702">Controllable and flexible residential floor plan layout design based on multi-agent deep reinforcement learning with layout prior size and similar experience abandon</a></p>
+</li>
+</ul>
+<h3 id="automation-in-construction-14">Automation in Construction (14)</h3>
+<ul>
+<li>
+<p>[2026-11 · 发表] <a href="https://doi.org/10.1016/j.autcon.2026.107189">Room-level conditional graph neural networks for shear wall layout generation in high-rise buildings</a></p>
+</li>
+<li>
+<p>[2026-10 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.autcon.2026.107120">Masked irregular layout planning from partial input with fused modalities</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2026.107120">Paper</a> · <a href="https://github.com/HangZhangZ/MaskLayout">Code</a></p>
+</li>
+<li>
+<p>[2026-06-05 · 首次上线] <strong><a href="https://doi.org/10.1016/j.autcon.2026.107037">Text-conditioned irregular floorplan generation via composable inpainting diffusion</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2026.107037">Paper</a> · <a href="https://github.com/HangZhangZ/TextPLAN">Code</a></p>
+</li>
+<li>
+<p>[2026-07 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.autcon.2026.106878">Integrating spatial and structural considerations in floor plan transformations of historic masonry buildings</a></strong> · Automation in Construction · <a href="https://doi.org/10.1016/j.autcon.2026.106878">Paper</a></p>
+</li>
+<li>
+<p>[2026-03-09 · 上线] · 发表 2026-11 <a href="https://doi.org/10.1016/j.autcon.2026.107193">Why floor plan object detection breaks under real scans: a controlled study of robustness limits</a></p>
+</li>
+<li>
+<p>[2026-02 · 发表] <a href="https://doi.org/10.1016/j.autcon.2025.106681">Predicting building layout structure and features via planar duality and graph neural networks</a></p>
+</li>
+<li>
+<p>[2026-01 · 发表] <a href="https://doi.org/10.1016/j.autcon.2025.106659">Multimodal integration for advanced floor plan symbol spotting</a></p>
+</li>
+<li>
+<p>[2025-12 · 发表] <a href="https://doi.org/10.1016/j.autcon.2025.106556">Automated simulation modeling and sustainable performance evaluation for flat layout design</a></p>
+</li>
+<li>
+<p>[2025-12 · 发表] <a href="https://doi.org/10.1016/j.autcon.2025.106512">LLM-based framework for automated and customized floor plan design</a></p>
+</li>
+<li>
+<p>[2025-10 · 发表] <a href="https://doi.org/10.1016/j.autcon.2025.106408">Unified residential floor plan generation with multimodal inputs</a></p>
+</li>
+<li>
+<p>[2025-09 · 发表] <a href="https://doi.org/10.1016/j.autcon.2025.106332">Generating accessible multi-occupancy floor plans with fine-grained control using a diffusion model</a></p>
+</li>
+<li>
+<p>[2025-08 · 发表] <a href="https://doi.org/10.1016/j.autcon.2025.106253">Prompts to layouts: Hybrid graph neural network and agent-based model for generative architectural design</a></p>
+</li>
+<li>
+<p>[2025-06 · 发表] <a href="https://doi.org/10.1016/j.autcon.2025.106174">Generative AI in architectural design: Application, data, and evaluation methods</a></p>
+</li>
+<li>
+<p>[2024-02 · 发表] <a href="https://doi.org/10.1016/j.autcon.2023.105243">Quality assessment of residential layout designs generated by relational Generative Adversarial Networks (GANs)</a></p>
+</li>
+</ul>
+<h3 id="building-simulation-1">Building Simulation (1)</h3>
+<ul>
+<li>[2025-08-26 · 发表] <a href="https://doi.org/10.1007/s12273-025-1337-4">AI-based generation and optimization of energy-efficient residential layouts controlled by contour and room number</a></li>
+</ul>
+<h3 id="building-and-environment-2">Building and Environment (2)</h3>
+<ul>
+<li>
+<p>[2026-12-01 · 发表] <a href="https://doi.org/10.1016/j.buildenv.2026.115387">AURA: Automated universal floor plan replication for airflow and thermal analysis</a></p>
+</li>
+<li>
+<p>[2026-12-01 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.buildenv.2026.115357">Multi-objective generative design of floor plans and windows for energy use, thermal comfort, and daylight performance in a Seoul apartment unit</a></strong> · Building and Environment · <a href="https://doi.org/10.1016/j.buildenv.2026.115357">Paper</a></p>
+</li>
+</ul>
+<h3 id="buildings-4">Buildings (4)</h3>
+<ul>
+<li>
+<p>[2026-08-26 · 发表] <a href="https://doi.org/10.3390/buildings16173422">A Unified Engineering–Semantic Framework for Transforming AI-Generated Residential Floor Plans into CAD Drawings and BIM Models</a></p>
+</li>
+<li>
+<p>[2026-06-24 · 上线] <a href="https://www.mdpi.com/2075-5309/16/13/2502">AI-Assisted Residential Layout Generation: A Comparative Study of PlanFinder and Human-Designed Apartment Plans in Polish Multi-Family Housing</a></p>
+</li>
+<li>
+<p>[2026-06-11 · 上线] <a href="https://www.mdpi.com/2075-5309/16/12/2348">Exploration of Early-Stage Floor Plan Design for University Research Buildings Based on a Conditional Diffusion Model</a></p>
+</li>
+<li>
+<p>[2026-01-29 · 首次上线] <strong><a href="https://doi.org/10.3390/buildings16030558">FP-MAE: A Self-Supervised Model for Floorplan Generation with Incomplete Inputs</a></strong> · Buildings · <a href="https://doi.org/10.3390/buildings16030558">Paper</a></p>
+</li>
+</ul>
+<h3 id="cvpr-2023-主会-1">CVPR 2023 主会 (1)</h3>
+<ul>
+<li>[2023 · 书目年] <a href="https://openaccess.thecvf.com/content/CVPR2023/html/Shabani_HouseDiffusion_Vector_Floorplan_Generation_via_a_Diffusion_Model_With_Discrete_CVPR_2023_paper.html">HouseDiffusion: Vector Floorplan Generation via a Diffusion Model With Discrete and Continuous Denoising</a></li>
+</ul>
+<h3 id="cvpr-2024-主会-1">CVPR 2024 主会 (1)</h3>
+<ul>
+<li>[2024 · 发表／卷期] <strong><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_MaskPLAN_Masked_Generative_Layout_Planning_from_Partial_Input_CVPR_2024_paper.html">MaskPLAN: Masked Generative Layout Planning from Partial Input</a></strong> · CVPR 2024 主会 · <a href="https://openaccess.thecvf.com/content/CVPR2024/html/Zhang_MaskPLAN_Masked_Generative_Layout_Planning_from_Partial_Input_CVPR_2024_paper.html">Paper</a></li>
+</ul>
+<h3 id="cvpr-2026-findings-1">CVPR 2026 Findings (1)</h3>
+<ul>
+<li>[2025-11-29 · 首稿] <strong><a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Zeng_GreenPlanner_Practical_Floorplan_Layout_Generation_via_an_Energy-Aware_and_Function-Feasible_CVPRF_2026_paper.html">GreenPlanner: Practical Floorplan Layout Generation via an Energy-Aware and Function-Feasible Generative Framework</a></strong> · CVPR 2026 Findings · <a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Zeng_GreenPlanner_Practical_Floorplan_Layout_Generation_via_an_Energy-Aware_and_Function-Feasible_CVPRF_2026_paper.html">Paper</a></li>
+</ul>
+<h3 id="cvpr-2026-主会-4">CVPR 2026 主会 (4)</h3>
+<ul>
+<li>
+<p>[2026-06 · 发表／卷期] <strong><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Miao_Nestwork_Conditional_3D_Furnished_House_Layout_Generation_through_Latent_Heterogeneous_CVPR_2026_paper.html">Nestwork: Conditional 3D Furnished House Layout Generation through Latent Heterogeneous Graph Diffusion</a></strong> · CVPR 2026 主会 · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Miao_Nestwork_Conditional_3D_Furnished_House_Layout_Generation_through_Latent_Heterogeneous_CVPR_2026_paper.html">Paper</a></p>
+</li>
+<li>
+<p>[2026-04-06 · 首稿] <strong><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Shiohara_Unified_Vector_Floorplan_Generation_via_Markup_Representation_CVPR_2026_paper.html">Unified Vector Floorplan Generation via Markup Representation</a></strong> · CVPR 2026 主会 · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Shiohara_Unified_Vector_Floorplan_Generation_via_Markup_Representation_CVPR_2026_paper.html">Paper</a> · <a href="https://mapooon.github.io/FMLPage/">Project</a></p>
+</li>
+<li>
+<p>[2026-03-12 · 首稿] <strong><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Tokenization_Allows_Multimodal_Large_Language_Models_to_Understand_Generate_and_CVPR_2026_paper.html">Tokenization Allows Multimodal Large Language Models to Understand, Generate and Edit Architectural Floor Plans</a></strong> · CVPR 2026 主会 · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Tokenization_Allows_Multimodal_Large_Language_Models_to_Understand_Generate_and_CVPR_2026_paper.html">Paper</a> · <a href="https://housemind.github.io/">Project</a> · <a href="https://cloud.tsinghua.edu.cn/f/7cbe9e7039f843e78236/">Data</a></p>
+</li>
+<li>
+<p>[2026 · 发表／卷期] <strong><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Lian_CG-Floor_Centroid-Guided_Diffusion_for_Large-Scale_Floorplan_Generation_CVPR_2026_paper.html">CG-Floor: Centroid-Guided Diffusion for Large-Scale Floorplan Generation</a></strong> · CVPR 2026 主会 · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Lian_CG-Floor_Centroid-Guided_Diffusion_for_Large-Scale_Floorplan_Generation_CVPR_2026_paper.html">Paper</a> · <a href="https://github.com/franklhj/CG-Floor">Code</a> · <a href="https://cic.tju.edu.cn/faculty/likun/projects/CG-Floor/index.html">Project</a></p>
+</li>
+</ul>
+<h3 id="computer-graphics-forum-2026-2">Computer Graphics Forum 2026 (2)</h3>
+<ul>
+<li>
+<p>[2026-03-30 · 首次上线] <strong><a href="https://doi.org/10.1111/cgf.70370">Floorplan Generation by Alternating Geometry and Semantics Optimization</a></strong> · Computer Graphics Forum 2026 · <a href="https://doi.org/10.1111/cgf.70370">Paper</a> · <a href="https://wutomwu.github.io/publications/2026-FloorplanGSO/paper.pdf">Project</a></p>
+</li>
+<li>
+<p>[2026-02-06 · 首稿] · 发表 2026-03-30 <strong><a href="https://doi.org/10.1111/cgf.70360">TLC‐Plan: A Two‐Level Codebook Based Network for End‐to‐End Vector Floorplan Generation</a></strong> · Computer Graphics Forum 2026 · <a href="https://doi.org/10.1111/cgf.70360">Paper</a> · <a href="https://github.com/w695874/TLC-PLAN">Code</a></p>
+</li>
+</ul>
+<h3 id="developments-in-the-built-environment-1">Developments in the Built Environment (1)</h3>
+<ul>
+<li>[2026-04 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.dibe.2026.100934">Proactive health oriented residential floor plan generation via controllable multi agent deep reinforcement learning</a></strong> · Developments in the Built Environment · <a href="https://doi.org/10.1016/j.dibe.2026.100934">Paper</a></li>
+</ul>
+<h3 id="discover-artificial-intelligence-1">Discover Artificial Intelligence (1)</h3>
+<ul>
+<li>[2026-10-15 · 上线] <a href="https://link.springer.com/article/10.1007/s44163-026-02481-9">An evaluation guided multiagent framework for generating floor plans that comply with municipal building regulations</a></li>
+</ul>
+<h3 id="eccv-2024-1">ECCV 2024 (1)</h3>
+<ul>
+<li>[2024-07-14 · 首稿] · 发表 2024-11-05 <a href="https://doi.org/10.1007/978-3-031-73636-0_4">MSD: A Benchmark Dataset for Floor Plan Generation of Building Complexes</a></li>
+</ul>
+<h3 id="emnlp-2025-主会-1">EMNLP 2025 主会 (1)</h3>
+<ul>
+<li>[2025 · 书目年] <a href="https://aclanthology.org/2025.emnlp-main.473/">CARD: Cross-modal Agent Framework for Generative and Editable Residential Design</a></li>
+</ul>
+<h3 id="emnlp-2026-findings-1">EMNLP 2026 Findings (1)</h3>
+<ul>
+<li>[2026-10 · 发表] <a href="https://aclanthology.org/2026.findings-emnlp.634/">BlueprintAgent: Constraint-Triggered Targeted Revisits for Simulation-Ready Generation from Scanned Structural Blueprints</a></li>
+</ul>
+<h3 id="esann-2026-1">ESANN 2026 (1)</h3>
+<ul>
+<li>[2026-02-02 · 首稿] · 发表 2026 <strong><a href="https://doi.org/10.14428/esann/2026.es2026-75">Boundary-Constrained Diffusion Models for Floorplan Generation: Balancing Realism and Diversity</a></strong> · ESANN 2026 · <a href="https://doi.org/10.14428/esann/2026.es2026-75">Paper</a></li>
+</ul>
+<h3 id="eurographics-2026-short-papers-1">Eurographics 2026 Short Papers (1)</h3>
+<ul>
+<li>[2026-04-09 · 首稿] <strong><a href="https://diglib.eg.org/handle/10.2312/egs20261019">What a Comfortable World: Ergonomic Principles Guided Apartment Layout Generation</a></strong> · Eurographics 2026 Short Papers · <a href="https://diglib.eg.org/handle/10.2312/egs20261019">Paper</a> · <a href="https://github.com/Musialski-Research-Group/WhatAComfortableWorld">Code</a> · <a href="https://comfortableworld.github.io/">Project</a></li>
+</ul>
+<h3 id="expert-systems-with-applications-1">Expert Systems with Applications (1)</h3>
+<ul>
+<li>[2024-12-15 · 发表] <a href="https://doi.org/10.1016/j.eswa.2024.125167">Generative design for complex floorplans in high-rise residential buildings: A Monte Carlo tree search-based self-organizing multi-agent system (MCTS-MAS) solution</a></li>
+</ul>
+<h3 id="graphical-models-1">Graphical Models (1)</h3>
+<ul>
+<li>[2025-12 · 发表] <a href="https://doi.org/10.1016/j.gmod.2025.101303">FlexPlan: High-flexibility interactive floorplan design based on ArchiGraph</a></li>
+</ul>
+<h3 id="iccv-2021-主会-1">ICCV 2021 主会 (1)</h3>
+<ul>
+<li>[2021-10 · 发表] <a href="https://openaccess.thecvf.com/content/ICCV2021/html/Para_Generative_Layout_Modeling_Using_Constraint_Graphs_ICCV_2021_paper.html">Generative Layout Modeling using Constraint Graphs</a></li>
+</ul>
+<h3 id="iclr-2026-主会-1">ICLR 2026 主会 (1)</h3>
+<ul>
+<li>[2025-09-30 · 首稿] · 发表 2026 <strong><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/895c0e207b1935768bf0187a48947fa5-Abstract-Conference.html">Contrastive Diffusion Guidance for Spatial Inverse Problems</a></strong> · ICLR 2026 主会 · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/895c0e207b1935768bf0187a48947fa5-Abstract-Conference.html">Paper</a> · <a href="https://github.com/coguide/coguide">Code</a> · <a href="https://coguide.github.io/">Project</a></li>
+</ul>
+<h3 id="icml-2026-主会-1">ICML 2026 主会 (1)</h3>
+<ul>
+<li>[2025-07-10 · 首稿] <strong><a href="https://proceedings.mlr.press/v306/rodionov26a.html">FloorplanQA: A Benchmark for Spatial Reasoning in LLMs using Structured Representations</a></strong> · ICML 2026 主会 · <a href="https://proceedings.mlr.press/v306/rodionov26a.html">Paper</a> · <a href="https://github.com/OldDeLorean/FloorplanQA">Code</a></li>
+</ul>
+<h3 id="ieee-transactions-on-visualization-and-computer-graphics-2">IEEE Transactions on Visualization and Computer Graphics (2)</h3>
+<ul>
+<li>
+<p>[2026-02-23 · 首稿] · 发表 2026-07 <strong><a href="https://doi.org/10.1109/tvcg.2026.3665422">Directly from Alpha to Omega: Controllable End-to-End Vector Floor Plan Generation</a></strong> · IEEE Transactions on Visualization and Computer Graphics · <a href="https://doi.org/10.1109/tvcg.2026.3665422">Paper</a></p>
+</li>
+<li>
+<p>[2025-10 · 发表] <a href="https://doi.org/10.1109/TVCG.2025.3559682">Eliminating Rasterization: Direct Vector Floor Plan Generation With DiffPlanner</a></p>
+</li>
+</ul>
+<h3 id="information-fusion-1">Information Fusion (1)</h3>
+<ul>
+<li>[2026-06 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.inffus.2025.104091">ChatAssistDesign: A language-interactive framework for iterative vector floorplan generation via conditional diffusion</a></strong> · Information Fusion · <a href="https://doi.org/10.1016/j.inffus.2025.104091">Paper</a></li>
+</ul>
+<h3 id="international-journal-of-architectural-computing-1">International Journal of Architectural Computing (1)</h3>
+<ul>
+<li>[2024-10-09 · 上线] · 发表 2025-06 <a href="https://doi.org/10.1177/14780771241290649">Floor plan generation: The interplay among data, machine, and designer</a></li>
+</ul>
+<h3 id="journal-of-building-engineering-5">Journal of Building Engineering (5)</h3>
+<ul>
+<li>
+<p>[2026-09 · 发表] <a href="https://doi.org/10.1016/j.jobe.2026.117382">An integrated intelligent design framework for modular buildings: From multi-shape layout generation to structural performance comparison</a></p>
+</li>
+<li>
+<p>[2026-07-15 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.jobe.2026.117198">A deep reinforcement learning-driven method for generating alternative architectural spatial layouts</a></strong> · Journal of Building Engineering · <a href="https://doi.org/10.1016/j.jobe.2026.117198">Paper</a></p>
+</li>
+<li>
+<p>[2026-05-15 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.jobe.2026.116144">Deep learning and computer vision for small residential space layout generation and quantitative evaluation</a></strong> · Journal of Building Engineering · <a href="https://doi.org/10.1016/j.jobe.2026.116144">Paper</a></p>
+</li>
+<li>
+<p>[2025-12-23 · 首次上线] <strong><a href="https://doi.org/10.1016/j.jobe.2025.115028">Climate-adaptive building design through explainable AI: 3D spatial layout automation and evolutionary optimization across climate zones</a></strong> · Journal of Building Engineering · <a href="https://doi.org/10.1016/j.jobe.2025.115028">Paper</a> · <a href="https://www.cribelab.org/publications/climate-adaptive-building-design-through-explainable-ai-3d-spatial-layout-automation-and-evolutionary-optimization-across-climate-zones">Project</a></p>
+</li>
+<li>
+<p>[2024-10 · 发表] <a href="https://doi.org/10.1016/j.jobe.2024.110320">FloorDiffusion: Diffusion model-based conditional floorplan image generation method using parameter-efficient fine-tuning and image inpainting</a></p>
+</li>
+</ul>
+<h3 id="neurips-2026-主会-1">NeurIPS 2026 主会 (1)</h3>
+<ul>
+<li>[2026 · 发表／卷期] <strong><a href="https://neurips.cc/virtual/2026/poster/152710">LayoutBridge: Anisotropic Brownian Bridges for Public Indoor Floorplan Generation</a></strong> · NeurIPS 2026 主会 · <a href="https://neurips.cc/virtual/2026/poster/152710">Paper</a> · <a href="https://github.com/lalalalaxxx/LayoutBridge">Code</a></li>
+</ul>
+<h3 id="sustainable-cities-and-society-1">Sustainable Cities and Society (1)</h3>
+<ul>
+<li>[2026-02-01 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.scs.2026.107134">Residential-ECG: AI-driven one-step generation of low-energy residential floor plans</a></strong> · Sustainable Cities and Society · <a href="https://doi.org/10.1016/j.scs.2026.107134">Paper</a></li>
+</ul>
+<h3 id="wacv-2025-1">WACV 2025 (1)</h3>
+<ul>
+<li>[2024-12-01 · 首稿] · 发表 2025-02 <strong><a href="https://openaccess.thecvf.com/content/WACV2025/html/Ganon_WAFFLE_Multimodal_Floorplan_Understanding_in_the_Wild_WACV_2025_paper.html">WAFFLE: Multimodal Floorplan Understanding in the Wild</a></strong> · WACV 2025 · <a href="https://openaccess.thecvf.com/content/WACV2025/html/Ganon_WAFFLE_Multimodal_Floorplan_Understanding_in_the_Wild_WACV_2025_paper.html">Paper</a> · <a href="https://github.com/TAU-VAILab/WAFFLE">Code</a> · <a href="https://tau-vailab.github.io/WAFFLE/">Project</a> · <a href="https://github.com/TAU-VAILab/WAFFLE#dataset">Data</a></li>
+</ul>
+<h3 id="arxiv-10">arXiv (10)</h3>
+<ul>
+<li>
+<p>[2026-12-03 · 首稿] <a href="https://arxiv.org/abs/2612.05197">CoPlan: Interactive Floorplan Co-Design with Structured Spatial Reasoning and Adaptive Memory</a></p>
+</li>
+<li>
+<p>[2026-12-01 · 首稿] <strong><a href="https://arxiv.org/abs/2612.01873">HouseBench: Would You Live in a Generated Floor Plan?</a></strong> · arXiv · <a href="https://arxiv.org/abs/2612.01873">Paper</a> · <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Code</a> · <a href="https://github.com/floorplan-benchmark/HouseBench_PlanGrader">Data</a></p>
+</li>
+<li>
+<p>[2026-11-30 · 首稿] <strong><a href="https://arxiv.org/abs/2612.00528">Spatial Precedent as Generative Resource: A Retrieval and Adaptation Framework for Residential Floor Plan Design</a></strong> · arXiv · <a href="https://arxiv.org/abs/2612.00528">Paper</a></p>
+</li>
+<li>
+<p>[2026-11-28 · 首稿] <strong><a href="https://arxiv.org/abs/2611.38814">FloorSight: Constraint-Guided Generation of Floorplan Room Graphs</a></strong> · arXiv · <a href="https://arxiv.org/abs/2611.38814">Paper</a></p>
+</li>
+<li>
+<p>[2026-10-15 · 首稿] <strong><a href="https://arxiv.org/abs/2610.21366">RenoLayout: Unified Floorplan Renovation and Furniture Layout for Constraint-Aware Residential Design</a></strong> · arXiv · <a href="https://arxiv.org/abs/2610.21366">Paper</a></p>
+</li>
+<li>
+<p>[2026-09-28 · 首稿] <a href="https://arxiv.org/abs/2609.36064">FLOORA: A Human-Aligned Domain-Specific Language Model for Architectural Design</a></p>
+</li>
+<li>
+<p>[2026-07-07 · 首稿] <strong><a href="https://arxiv.org/abs/2607.06483">Mitigating Domain Shift in Conditioned Floor Plan Generation: Synthetic Pre-training for Data-Efficient Adaptation</a></strong> · arXiv · <a href="https://arxiv.org/abs/2607.06483">Paper</a></p>
+</li>
+<li>
+<p>[2026-06-19 · 首稿] <strong><a href="https://arxiv.org/abs/2606.21159">DPLAN: Minimal Connectivity to Floorplan Generation</a></strong> · arXiv · <a href="https://arxiv.org/abs/2606.21159">Paper</a></p>
+</li>
+<li>
+<p>[2026-05-18 · 首稿] <strong><a href="https://arxiv.org/abs/2605.18932">HypergraphFormer: Learning Hypergraphs from LLMs for Editable Floor Plan Generation</a></strong> · arXiv · <a href="https://arxiv.org/abs/2605.18932">Paper</a></p>
+</li>
+<li>
+<p>[2026-02-26 · 首稿] <strong><a href="https://arxiv.org/abs/2602.22507">Rethinking Floorplan Generation with Space Syntax: From Design Theory to Model Improvement</a></strong> · arXiv · <a href="https://arxiv.org/abs/2602.22507">Paper</a></p>
+</li>
+</ul>
+<h3 id="ecaade-2025-1">eCAADe 2025 (1)</h3>
+<ul>
+<li>[2025-06-12 · 首稿] <strong><a href="https://conf.dap.tuwien.ac.at/preprints/ecaade2025/ecaade2025_128.pdf">FloorPlan-DeepSeek (FPDS): A multimodal approach to floorplan generation using vector-based next room prediction</a></strong> · eCAADe 2025 · <a href="https://conf.dap.tuwien.ac.at/preprints/ecaade2025/ecaade2025_128.pdf">Paper</a></li>
+</ul>
+<h3 id="npj-clean-energy-1">npj Clean Energy (1)</h3>
+<ul>
+<li>[2025-04-16 · 发表] <a href="https://doi.org/10.1038/s44406-025-00002-8">A review of artificial intelligence methodologies in computational automated generation of high performance floorplans</a></li>
+</ul>
+<h3 id="kiise-transactions-on-computing-practices-1">KIISE Transactions on Computing Practices (1)</h3>
+<ul>
+<li>[2026 · 发表／卷期] <strong><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130">Automatic Residential Floorplan Generation Combining LLM Multi-Agent Pipeline and Mixed-Integer Programming</a></strong> · KIISE Transactions on Computing Practices · <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003381130">Paper</a></li>
+</ul>
+<h3 id="energy-and-buildings-2">Energy and Buildings (2)</h3>
+<ul>
+<li>
+<p>[2026-10-01 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.enbuild.2026.117818">Cascaded generative design framework for modular prefabricated buildings involving multi-performance response</a></strong> · Energy and Buildings · <a href="https://doi.org/10.1016/j.enbuild.2026.117818">Paper</a></p>
+</li>
+<li>
+<p>[2026-02-22 · 首次上线] <strong><a href="https://doi.org/10.1016/j.enbuild.2026.117213">Space layout automation and optimization for energy-efficient buildings: A multi-objective evolutionary approach with machine learning analytics</a></strong> · Energy and Buildings · <a href="https://doi.org/10.1016/j.enbuild.2026.117213">Paper</a></p>
+</li>
+</ul>
+<h3 id="eccv-2026-1">ECCV 2026 (1)</h3>
+<ul>
+<li>[2026-06-04 · 首稿] · 发表 2026-09-13 <strong><a href="https://link.springer.com/chapter/10.1007/978-3-032-37335-9_3">HomeWorld: A Unified Floorplan-to-Furnished Framework for Generating Controllable, Densely Interactive Whole-Home Scenes</a></strong> · ECCV 2026 · <a href="https://link.springer.com/chapter/10.1007/978-3-032-37335-9_3">Paper</a> · <a href="https://github.com/Kairos-HomeWorld/HomeWorld">Code</a> · <a href="https://kairos-homeworld.github.io/">Project</a> · <a href="https://huggingface.co/datasets/Kairos-HomeWorld/HomeWorld-Data">Data</a></li>
+</ul>
+<h3 id="engineering-construction-and-architectural-management-1">Engineering, Construction and Architectural Management (1)</h3>
+<ul>
+<li>[2026-10-16 · 首次上线] <strong><a href="https://doi.org/10.1108/ECAM-06-2026-1251">Optimizing corridor-type apartment floor layouts under regulatory constraints: a hybrid GA–SA–PSO and SWARA–CoCoSo approach</a></strong> · Engineering, Construction and Architectural Management · <a href="https://doi.org/10.1108/ECAM-06-2026-1251">Paper</a></li>
+</ul>
+<h3 id="journal-of-computing-in-civil-engineering-1">Journal of Computing in Civil Engineering (1)</h3>
+<ul>
+<li>[2026-08-07 · 首次上线] <strong><a href="https://doi.org/10.1061/JCCEE5.CPENG-7723">A Multiagent Large Language Model–Based System for Early-Stage Building Layout Planning</a></strong> · Journal of Computing in Civil Engineering · <a href="https://doi.org/10.1061/JCCEE5.CPENG-7723">Paper</a></li>
+</ul>
+<h3 id="computers-in-industry-1">Computers in Industry (1)</h3>
+<ul>
+<li>[2026-12 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.compind.2026.104527">Multi-stage diffusion models for accessible multi-occupancy layout generation and human-in-the-loop refinement</a></strong> · Computers in Industry · <a href="https://doi.org/10.1016/j.compind.2026.104527">Paper</a></li>
+</ul>
+<h3 id="architectural-intelligence-2">Architectural Intelligence (2)</h3>
+<ul>
+<li>
+<p>[2026-03-12 · 首次上线] <strong><a href="https://doi.org/10.1007/s44223-026-00114-w">Intelligence assessment for diffusion-based generation of gymnasium field-level plans using deep learning</a></strong> · Architectural Intelligence · <a href="https://doi.org/10.1007/s44223-026-00114-w">Paper</a></p>
+</li>
+<li>
+<p>[2026-06-03 · 首次上线] <strong><a href="https://doi.org/10.1007/s44223-026-00123-9">Adjacency-driven floor plan generation with Pix2Pix: a hybrid user-centered workflow</a></strong> · Architectural Intelligence · <a href="https://doi.org/10.1007/s44223-026-00123-9">Paper</a></p>
+</li>
+</ul>
+<h3 id="journal-of-computational-design-and-engineering-1">Journal of Computational Design and Engineering (1)</h3>
+<ul>
+<li>[2026-03-12 · 首次上线] <strong><a href="https://doi.org/10.1093/jcde/qwag024">The application of a deep reinforcement learning method in performance-based building renovation</a></strong> · Journal of Computational Design and Engineering · <a href="https://doi.org/10.1093/jcde/qwag024">Paper</a></li>
+</ul>
+<h3 id="computers--graphics-1">Computers &amp; Graphics (1)</h3>
+<ul>
+<li>[2026-02 · 发表／卷期] <strong><a href="https://doi.org/10.1016/j.cag.2025.104506">Automated generation of housing layouts using graph-rules</a></strong> · Computers &amp; Graphics · <a href="https://doi.org/10.1016/j.cag.2025.104506">Paper</a></li>
+</ul>
+<h3 id="ecaade-2026-2">eCAADe 2026 (2)</h3>
+<ul>
+<li>
+<p>[2026-09-07 · 会期] <strong><a href="https://researchportal.ulisboa.pt/en/publications/regulated-creativity-a-hierarchical-parametric-graph-for-regulati/">Regulated Creativity: A Hierarchical Parametric Graph for Regulation-Aware Algorithmic Layout Design</a></strong> · eCAADe 2026 · <a href="https://researchportal.ulisboa.pt/en/publications/regulated-creativity-a-hierarchical-parametric-graph-for-regulati/">Paper</a> · <a href="https://web.ist.utl.pt/antonio.menezes.leitao/ADA/documents/publications_docs/2026_RegulatedCreativity.pdf">PDF</a></p>
+</li>
+<li>
+<p>[2026-09-07 · 会期] <strong><a href="https://orca.cardiff.ac.uk/id/eprint/187075/">Enhancing generative graph-based optimisation: evaluating the impact of simulated annealing on genetic algorithm efficiency</a></strong> · eCAADe 2026 · <a href="https://orca.cardiff.ac.uk/id/eprint/187075/">Paper</a></p>
+</li>
+</ul>
+<h3 id="caadria-2026-2">CAADRIA 2026 (2)</h3>
+<ul>
+<li>
+<p>[2026-04-26 · 会期] <strong><a href="https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits">Benchmarking pix2pix on Floor Plans: Shape Grammar as a Deterministic Standard for Model Limits</a></strong> · CAADRIA 2026 · <a href="https://www.researchgate.net/publication/403581693_Benchmarking_pix2pix_on_Floor_Plans_Shape_Grammar_as_a_Deterministic_Standard_for_Model_Limits">Paper</a></p>
+</li>
+<li>
+<p>[2026-04-26 · 会期] <strong><a href="https://www.researchgate.net/publication/404030040_Climate-Aware_Adaptive_Regeneration_of_Ageing_Housing_Stock_An_Agent-based_Framework_for_Residential_Layout_Design_and_Optimisation">Climate-Aware Adaptive Regeneration of Ageing Housing Stock: An Agent-Based Framework for Residential Layout Design and Optimisation</a></strong> · CAADRIA 2026 · <a href="https://www.researchgate.net/publication/404030040_Climate-Aware_Adaptive_Regeneration_of_Ageing_Housing_Stock_An_Agent-based_Framework_for_Residential_Layout_Design_and_Optimisation">Paper</a></p>
+</li>
+</ul>
+<h3 id="journal-of-architectural-engineering-1">Journal of Architectural Engineering (1)</h3>
+<ul>
+<li>[2026-05-26 · 首次上线] <strong><a href="https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/">Automated Building Layout Generation and Evaluation through Stakeholder Values</a></strong> · Journal of Architectural Engineering · <a href="https://research.aalto.fi/en/publications/automated-building-layout-generation-and-evaluation-through-stake/">Paper</a> · <a href="https://github.com/svijaya16/Values-driven-Automated-Layout-Generation-and-Evaluation-VALGEN-">Code</a></li>
+</ul>
+<h3 id="ai-for-architecture--cdac-2024-proceedings-2026-1">AI for Architecture · CDAC 2024 proceedings (2026) (1)</h3>
+<ul>
+<li>[2026-01-22 · 首次上线] <strong><a href="https://link.springer.com/chapter/10.1007/978-981-95-0974-4_2">A Cross-Modal AI Approach to Spatial Layout Generation: Fusing Graph, Text, and Boundary</a></strong> · AI for Architecture · CDAC 2024 proceedings (2026) · <a href="https://link.springer.com/chapter/10.1007/978-981-95-0974-4_2">Paper</a> · <a href="https://link.springer.com/content/pdf/10.1007/978-981-95-0974-4_2.pdf?pdf=inline+link">PDF</a></li>
+</ul>
+<h3 id="ieee-access-1">IEEE Access (1)</h3>
+<ul>
+<li>[2026-07-13 · 首次上线] <strong><a href="https://doi.org/10.1109/ACCESS.2026.3712766">Single-Stage Graph-Based Floorplan Generation</a></strong> · IEEE Access · <a href="https://doi.org/10.1109/ACCESS.2026.3712766">Paper</a></li>
+</ul>
+<span aria-hidden="true" hidden="" id="论文图景"></span></main></body></html>
+

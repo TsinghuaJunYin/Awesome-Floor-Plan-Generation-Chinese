@@ -1,0 +1,236 @@
+[
+  {
+    "paper_id": "university-research-diffusion-2026",
+    "title": "Exploration of Early-Stage Floor Plan Design for University Research Buildings Based on a Conditional Diffusion Model",
+    "authors": [
+      "Zimo Chen",
+      "Yufei Liu",
+      "Zhenling Wu",
+      "Bing Li"
+    ],
+    "paper_url": "https://www.mdpi.com/2075-5309/16/12/2348",
+    "figure": 2,
+    "asset_url": "https://mdpi-res.com/buildings/buildings-16-02348/article_deploy/html/images/buildings-16-02348-g002.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "a279f23265489069a45191dfaeff334b05ef3890a02dc166dac69eaa7e3214a7",
+    "width": 2763,
+    "height": 2433,
+    "format": "PNG"
+  },
+  {
+    "paper_id": "university-research-diffusion-2026",
+    "title": "Exploration of Early-Stage Floor Plan Design for University Research Buildings Based on a Conditional Diffusion Model",
+    "authors": [
+      "Zimo Chen",
+      "Yufei Liu",
+      "Zhenling Wu",
+      "Bing Li"
+    ],
+    "paper_url": "https://www.mdpi.com/2075-5309/16/12/2348",
+    "figure": 4,
+    "asset_url": "https://mdpi-res.com/buildings/buildings-16-02348/article_deploy/html/images/buildings-16-02348-g004.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "d8e6ed13df8cfe13b3d7cecd0f2cef19334e4b851414d1795c6473555bc1ba65",
+    "width": 2987,
+    "height": 2381,
+    "format": "PNG"
+  },
+  {
+    "paper_id": "university-research-diffusion-2026",
+    "title": "Exploration of Early-Stage Floor Plan Design for University Research Buildings Based on a Conditional Diffusion Model",
+    "authors": [
+      "Zimo Chen",
+      "Yufei Liu",
+      "Zhenling Wu",
+      "Bing Li"
+    ],
+    "paper_url": "https://www.mdpi.com/2075-5309/16/12/2348",
+    "figure": 8,
+    "asset_url": "https://mdpi-res.com/buildings/buildings-16-02348/article_deploy/html/images/buildings-16-02348-g008.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "8dde8f5b3f4291c62d1b7ffadf75ebb2184e1976ef90c17b84332486feddcea4",
+    "width": 2957,
+    "height": 1233,
+    "format": "PNG"
+  },
+  {
+    "paper_id": "university-research-diffusion-2026",
+    "title": "Exploration of Early-Stage Floor Plan Design for University Research Buildings Based on a Conditional Diffusion Model",
+    "authors": [
+      "Zimo Chen",
+      "Yufei Liu",
+      "Zhenling Wu",
+      "Bing Li"
+    ],
+    "paper_url": "https://www.mdpi.com/2075-5309/16/12/2348",
+    "figure": 1,
+    "asset_url": "https://mdpi-res.com/buildings/buildings-16-02348/article_deploy/html/images/buildings-16-02348-g001.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "b13bc3137762b6f9fbdf0b7b64b79f0055b5bc3b1957d9034324e5198b472192",
+    "width": 2991,
+    "height": 1328,
+    "format": "PNG"
+  },
+  {
+    "paper_id": "engineering-semantic-cad-bim",
+    "title": "A Unified Engineering–Semantic Framework for Transforming AI-Generated Residential Floor Plans into CAD Drawings and BIM Models",
+    "authors": [
+      "Yujia Xie",
+      "Ting Zhou"
+    ],
+    "paper_url": "https://www.mdpi.com/2075-5309/16/17/3422",
+    "figure": 1,
+    "asset_url": "https://mdpi-res.com/buildings/buildings-16-03422/article_deploy/html/images/buildings-16-03422-g001.png",
+    "license": "CC BY4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "a3e12113a0304a065eb61d08a4d5ab565eb6b29410f8bfe42c455da5b20b86a0",
+    "width": 3191,
+    "height": 3234,
+    "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
+    "format": "PNG"
+  },
+  {
+    "paper_id": "engineering-semantic-cad-bim",
+    "title": "A Unified Engineering–Semantic Framework for Transforming AI-Generated Residential Floor Plans into CAD Drawings and BIM Models",
+    "authors": [
+      "Yujia Xie",
+      "Ting Zhou"
+    ],
+    "paper_url": "https://www.mdpi.com/2075-5309/16/17/3422",
+    "figure": 3,
+    "asset_url": "https://mdpi-res.com/buildings/buildings-16-03422/article_deploy/html/images/buildings-16-03422-g003.png",
+    "license": "CC BY4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "27c6ec5e8611b2407671ebbefab3ce4d34f9644c3bc7a368fc1917daffa1e51b",
+    "width": 3167,
+    "height": 4480,
+    "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
+    "format": "PNG"
+  },
+  {
+    "paper_id": "planfinder-polish-evaluation-2026",
+    "title": "AI-Assisted Residential Layout Generation: A Comparative Study of PlanFinder and Human-Designed Apartment Plans in Polish Multi-Family Housing",
+    "authors": [
+      "Jan Szot",
+      "Bartosz Regulski",
+      "Ewa Pruszewicz-Sipińska"
+    ],
+    "paper_url": "https://www.mdpi.com/2075-5309/16/13/2502",
+    "figure": 2,
+    "asset_url": "https://mdpi-res.com/buildings/buildings-16-02502/article_deploy/html/images/buildings-16-02502-g002.png",
+    "license": "CC BY4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "890b43cbef0df18ff41de97ed585efa7fe4d39df6221c849c21153ff56971031",
+    "width": 4135,
+    "height": 3784,
+    "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
+    "format": "PNG"
+  },
+  {
+    "paper_id": "planfinder-polish-evaluation-2026",
+    "title": "AI-Assisted Residential Layout Generation: A Comparative Study of PlanFinder and Human-Designed Apartment Plans in Polish Multi-Family Housing",
+    "authors": [
+      "Jan Szot",
+      "Bartosz Regulski",
+      "Ewa Pruszewicz-Sipińska"
+    ],
+    "paper_url": "https://www.mdpi.com/2075-5309/16/13/2502",
+    "figure": 3,
+    "asset_url": "https://mdpi-res.com/buildings/buildings-16-02502/article_deploy/html/images/buildings-16-02502-g003.png",
+    "license": "CC BY4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "04b4309d0663ec33b3db538f592f827193aa2060dc91d2056362fa7d22846fab",
+    "width": 4419,
+    "height": 3613,
+    "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
+    "format": "PNG"
+  },
+  {
+    "paper_id": "university-research-diffusion-2026",
+    "title": "Exploration of Early-Stage Floor Plan Design for University Research Buildings Based on a Conditional Diffusion Model",
+    "authors": [
+      "Zimo Chen",
+      "Yufei Liu",
+      "Zhenling Wu",
+      "Bing Li"
+    ],
+    "paper_url": "https://www.mdpi.com/2075-5309/16/12/2348",
+    "figure": 5,
+    "asset_url": "https://mdpi-res.com/buildings/buildings-16-02348/article_deploy/html/images/buildings-16-02348-g005.png",
+    "license": "CC BY4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "89810027c1b618115720496334d5220a4dbf60f81490046848c3b80ab0d33243",
+    "width": 3191,
+    "height": 1994,
+    "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
+    "format": "PNG"
+  },
+  {
+    "paper_id": "university-research-diffusion-2026",
+    "title": "Exploration of Early-Stage Floor Plan Design for University Research Buildings Based on a Conditional Diffusion Model",
+    "authors": [
+      "Zimo Chen",
+      "Yufei Liu",
+      "Zhenling Wu",
+      "Bing Li"
+    ],
+    "paper_url": "https://www.mdpi.com/2075-5309/16/12/2348",
+    "figure": 9,
+    "asset_url": "https://mdpi-res.com/buildings/buildings-16-02348/article_deploy/html/images/buildings-16-02348-g009.png",
+    "license": "CC BY4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "6836bb8230ca70c9ab313f793b0364c24cdd73dd9f52e95b2865fd002826a933",
+    "width": 2961,
+    "height": 922,
+    "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
+    "format": "PNG"
+  },
+  {
+    "paper_id": "planfinder-polish-evaluation-2026",
+    "title": "AI-Assisted Residential Layout Generation: A Comparative Study of PlanFinder and Human-Designed Apartment Plans in Polish Multi-Family Housing",
+    "authors": [
+      "Jan Szot",
+      "Bartosz Regulski",
+      "Ewa Pruszewicz-Sipińska"
+    ],
+    "paper_url": "https://www.mdpi.com/2075-5309/16/13/2502",
+    "figure": 5,
+    "asset_url": "https://mdpi-res.com/buildings/buildings-16-02502/article_deploy/html/images/buildings-16-02502-g005.png",
+    "license": "CC BY4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "bf2c6dc28d7d44030067d36cd50ce0b85cde5e24daeb8cc3f82da38da94b9a95",
+    "width": 3930,
+    "height": 1472,
+    "transformations": "Original publisher PNG bytes retained. Display scales proportionally; no cropping,recoloring or generative editing.",
+    "format": "PNG"
+  },
+  {
+    "paper_id": "floorplan-llama",
+    "title": "FloorPlan-LLaMa: Aligning Architects’ Feedback and Domain Knowledge in Architectural Floor Plan Generation",
+    "authors": [
+      "Jun Yin",
+      "Pengyu Zeng",
+      "Haoyuan Sun",
+      "Yuqin Dai",
+      "Han Zheng",
+      "Miao Zhang",
+      "Yachao Zhang",
+      "Shuai Lu"
+    ],
+    "paper_url": "https://aclanthology.org/2025.acl-long.331/",
+    "figure": 1,
+    "asset_url": "https://aclanthology.org/2025.acl-long.331.pdf",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "cad4b2dbd15d2e1c9fe69d44607407ebcbe22a42ee8a7f49132a8cd110bbd95a",
+    "width": 756,
+    "height": 462,
+    "format": "PNG",
+    "transformations": "Figure excerpt retained as supplied; proportional display.",
+    "license_basis": "https://aclanthology.org/faq/copyright/"
+  }
+]
